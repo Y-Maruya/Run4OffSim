@@ -1,0 +1,12 @@
+Universe     = Vanilla
+Getenv       = True
+Executable   = /afs/cern.ch/work/y/ymaruya/private/ahcal-simulation/bin/SimCalModule
+Arguments    = $(MacroFile) $(Runid)
++JobFlavour = "testmatch"
+
+# comment out the followings if you don't need to save STDOUT/STDERR/CondorLog
+Output = /afs/cern.ch/work/y/ymaruya/private/ahcal-simulation/script/condor_scripts/out/AHCAL_Run3_G0000_$(Process)_$(Runid).stdout
+Error  = /afs/cern.ch/work/y/ymaruya/private/ahcal-simulation/script/condor_scripts/err/AHCAL_Run3_G0000_$(Process)_$(Runid).stderr
+Log    = /afs/cern.ch/work/y/ymaruya/private/ahcal-simulation/script/condor_scripts/log/AHCAL_Run3_G0000_$(Process)_$(Runid).log
+
+Queue MacroFile, Runid from /afs/cern.ch/work/y/ymaruya/private/ahcal-simulation/mac/AHCAL_Run3_G0000_sub.txt

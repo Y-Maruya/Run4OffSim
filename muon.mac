@@ -1,0 +1,8 @@
+/control/verbose 2 
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+/generator/inputFileName /afs/cern.ch/user/y/ymaruya/private/AHCAL-simulation/run/muon.gfaser.root
+/generator/FixedPrimaryVertexPosition false
+/run/initialize
+/run/beamOn 100

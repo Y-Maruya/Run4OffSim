@@ -1,0 +1,13 @@
+/build
+/err
+/log
+/out
+/bin
+/script/img
+/script/*.png
+/script/*.root
+/script/*/err
+/script/*/log
+/script/*/out
+/mac
+/*/.venv/*

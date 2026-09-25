@@ -1,0 +1,12 @@
+/control/verbose 2
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+/generator/inputFileName /afs/cern.ch/work/y/ymaruya/private/ahcal-simulation/run/muon.gfaser.root
+/generator/FixedPrimaryVertexPosition false
+/generator/PrimaryVertexPosition 70 32 200 cm
+/cal/geo/concrete false
+/run/initialize
+
+/run/beamOn 0
