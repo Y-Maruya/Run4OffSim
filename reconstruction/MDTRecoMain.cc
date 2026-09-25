@@ -52,7 +52,15 @@ int main(int argc,char** argv) {
         geometry.magnetCentersMm=Array(json,"magnetCenters_mm");
         auto origin=Array(json,"assemblyOrigin_mm");
         if (origin.size()!=3) throw std::runtime_error("assembly origin must have three coordinates");
-        const double tilt=Scalar(json,"assemblyTiltY_rad"), c=std::cos(tilt), s=std::sin(tilt);
+        std::vector<double> localToWorld;
+        if (json.find("\"assemblyLocalToWorld\"") != std::string::npos) {
+            localToWorld=Array(json,"assemblyLocalToWorld");
+        } else {
+            // Earlier files store only the FASER-style G4PVPlacement tilt.
+            const double tilt=Scalar(json,"assemblyTiltY_rad"), c=std::cos(tilt), s=std::sin(tilt);
+            localToWorld={c,0,-s, 0,1,0, s,0,c};
+        }
+        if (localToWorld.size()!=9) throw std::runtime_error("assembly rotation must have nine entries");
         MDTTrackFitter fitter(geometry);
         TruthMDTTrackBuilder builder;
         int evtID=0;
@@ -88,7 +96,11 @@ int main(int argc,char** argv) {
                 const double dx=tubeX->at(i)-origin[0],dy=tubeY->at(i)-origin[1],dz=tubeZ->at(i)-origin[2];
                 MDTMeasurement m;
                 m.station=station->at(i);m.plane=plane->at(i);m.tube=tube->at(i);
-                m.wireXmm=c*dx-s*dz;m.wireYmm=dy;m.wireZmm=s*dx+c*dz;m.radiusMm=radius->at(i);
+                // For an orthogonal local-to-world matrix, its transpose maps world to local.
+                m.wireXmm=localToWorld[0]*dx+localToWorld[3]*dy+localToWorld[6]*dz;
+                m.wireYmm=localToWorld[1]*dx+localToWorld[4]*dy+localToWorld[7]*dz;
+                m.wireZmm=localToWorld[2]*dx+localToWorld[5]*dy+localToWorld[8]*dz;
+                m.radiusMm=radius->at(i);
                 taggedHits.push_back({trackID->at(i),m});
             }
             auto candidates=builder.Build(taggedHits);

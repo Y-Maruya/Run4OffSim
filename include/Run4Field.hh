@@ -6,7 +6,7 @@
 #include "G4ThreeVector.hh"
 #include <vector>
 namespace SimCalModule {
-// All inputs use Geant4 mm/T units in detector-local coordinates.
+// The rotation maps detector-local axes into world axes; origin is in world mm.
 class Run4Geant4Field : public G4MagneticField {
 public:
     Run4Geant4Field(MuonFieldModel model, G4RotationMatrix rotation, G4ThreeVector origin)

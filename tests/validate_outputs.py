@@ -7,7 +7,7 @@ import ROOT
 
 names = [
     "run4_default", "run4_large_ahcal", "run4_small_cells",
-    "run4_thick_scint", "run4_60_layers", "run4_mu_plus", "run4_field_off",
+    "run4_thick_scint", "run4_60_layers", "run4_mu_plus", "run4_field_off", "run4_tilted",
 ]
 files = {}
 for name in names:
@@ -41,6 +41,24 @@ assert math.isclose(files["run4_60_layers"][1]["ahcalDownstreamFace_mm"],
 assert files["run4_60_layers"][1]["muonFront_mm"] > base["muonFront_mm"]
 assert (base["nStations"], base["nTubeLayers"], base["nTubesPerLayer"]) == (4, 3, 34)
 
+# FASER placement uses the inverse of the G4PVPlacement rotation to map local to world.
+tilted_meta = files["run4_tilted"][1]
+rotation = tilted_meta["assemblyLocalToWorld"]
+angle = math.radians(5)
+assert tilted_meta["assemblyOrigin_mm"] == [200, 300, 0]
+assert math.isclose(tilted_meta["assemblyTiltY_rad"], angle, abs_tol=1e-12)
+for actual, expected in zip(rotation, [math.cos(angle), 0, -math.sin(angle),
+                                      0, 1, 0, math.sin(angle), 0, math.cos(angle)]):
+    assert math.isclose(actual, expected, abs_tol=1e-12)
+tilted_tree = files["run4_tilted"][2]
+assert len(tilted_tree.vecMDTStation) > 0
+for x, y, z in zip(tilted_tree.vecMDTTubeX, tilted_tree.vecMDTTubeY, tilted_tree.vecMDTTubeZ):
+    dx, dy, dz = x - 200, y - 300, z
+    local_x = rotation[0] * dx + rotation[3] * dy + rotation[6] * dz
+    local_y = rotation[1] * dx + rotation[4] * dy + rotation[7] * dz
+    local_z = rotation[2] * dx + rotation[5] * dy + rotation[8] * dz
+    assert abs(local_x) < 1e-5 and abs(local_y) <= 525 and local_z > tilted_meta["muonFront_mm"]
+
 def station_means(tree):
     result = {}
     for station in range(4):
@@ -56,7 +74,7 @@ off = station_means(files["run4_field_off"][2])
 curvature = lambda y: (y[3] - y[2]) - (y[1] - y[0])
 assert curvature(minus) * curvature(plus) < 0, (minus, plus)
 assert abs(curvature(off)) < abs(curvature(minus)) / 2, (off, minus)
-for name, expected_charge in [("run4_default", -1), ("run4_mu_plus", 1)]:
+for name, expected_charge in [("run4_default", -1), ("run4_mu_plus", 1), ("run4_tilted", -1)]:
     reco = ROOT.TFile.Open(name + "_reco.root")
     tree = reco.Get("treeMDTReco")
     tree.GetEntry(0)

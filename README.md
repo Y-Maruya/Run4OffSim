@@ -46,7 +46,7 @@ Run-4 mode is enabled in a macro with `/run4/enable true`; without this command,
 | `/run4/assembly/position` | 0 0 0 mm |
 | `/run4/assembly/tiltY` | 0 deg |
 
-The coordinate convention inside the single Run-4 assembly is +Z downstream, +X along the MDT wires, and +Y in the measured bending direction. AHCAL starts at local Z=0. The MDT front is calculated from the AHCAL downstream face plus `gapFromAHCAL`; no second placement adjustment is needed when the calorimeter changes. The assembly position and Y rotation are applied once relative to the world.
+The coordinate convention inside the single Run-4 assembly is +Z downstream, +X along the MDT wires, and +Y in the measured bending direction. AHCAL starts at local Z=0. The MDT front is calculated from the AHCAL downstream face plus `gapFromAHCAL`; no second placement adjustment is needed when the calorimeter changes. The assembly position and Y rotation are applied once relative to the world, following the FASER `G4PVPlacement` convention. With `/run4/assembly/tiltY 5 deg`, local +Z points toward negative world X. The world transform is stored as the nine-element row-major `assemblyLocalToWorld` matrix in ROOT metadata and used consistently by the magnetic field and MDT reconstruction. `configs/run4_tilted.mac` demonstrates a 5° tilt and a world translation with an aligned gun beam.
 
 `AHCALGeometryConfig` holds the fundamental dimensions and optional per-layer configurations. Each active scintillator layer is a continuous slab. The sensitive detector assigns deposits to virtual X/Y cells using the local step midpoint; a step limit of half a cell reduces boundary errors. Tile wrapping and inter-tile gaps are omitted in Run-4 mode. The legacy mode retains its physical tile geometry. AHCAL sizes must be integer multiples of the cell sizes.
 
@@ -58,7 +58,7 @@ Simulation ROOT files contain the existing `treeEvt` branches plus explicit `vec
 
 `MDTReco` reads the measured MDT radius and tube geometry from `treeEvt`, writes `treeMDTReco` in a separate file, and tests both muon charges with GenFit. It resolves left/right drift ambiguity, forms a magnetic-bend seed, and applies a Kalman fit with convergence and χ²/NDF checks. `TruthMDTTrackBuilder` groups hits by Geant4 `trackID`; this is **truth-assisted pattern recognition**. The fitter itself does not receive truth position or momentum. The result must not be interpreted as realistic tracking efficiency. `MDTRecoMethod` in its ROOT output records this limitation.
 
-`/generator/mode gun` enables Geant4 gun examples without an input file. The default `/generator/mode root` keeps the original ROOT-input generator. `/generator/outputFileName` sets a predictable output filename for either mode.
+`/generator/mode gun` enables Geant4 gun examples without an input file. The default `/generator/mode root` keeps the original ROOT-input generator. `/generator/outputFileName` sets a predictable output filename for either mode. Primary positions and momenta are specified in world coordinates; they are not automatically transformed with the assembly. For a tilted detector, aim the input along the rotated local +Z axis as in `configs/run4_tilted.mac`, or transform the input ROOT vertices and momenta consistently.
 
 ## Legacy source
 

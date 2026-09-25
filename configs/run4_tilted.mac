@@ -1,0 +1,9 @@
+/control/execute configs/run4_default_geometry.mac
+/run4/assembly/position 200 300 0 mm
+/run4/assembly/tiltY 5 deg
+# Local gun vertex (0,0,-100 mm) and direction +Z, transformed like FASER placement.
+/gun/position 208.715574 300 -99.619470 mm
+/gun/direction -0.087155743 0 0.996194698
+/generator/outputFileName run4_tilted.root
+/run/initialize
+/run/beamOn 1

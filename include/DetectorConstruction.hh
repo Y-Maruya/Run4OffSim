@@ -112,6 +112,7 @@ namespace SimCalModule
         void ConstructConcrete(G4LogicalVolume *);
         void ConstructDetectorPackage(G4LogicalVolume *);
         void ConstructRun4(G4LogicalVolume *);
+        G4RotationMatrix Run4LocalToWorld() const;
         void ConstructUpstreamPackage(G4LogicalVolume *);
         void ConstructIntermediatePackage(G4LogicalVolume *);
         void ConstructAHCALPackage(G4LogicalVolume *);

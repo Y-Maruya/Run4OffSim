@@ -313,8 +313,11 @@ namespace SimCalModule
         const double halfY = std::max(ahcalConfig_.sizeY/2,muonEnabled_ ? muonConfig_.magnetHalfExtent+100*mm : 0.0)+100*mm;
         auto assembly = new G4LogicalVolume(new G4Box("Run4AssemblySolid",halfX,halfY,length+100*mm),
                                              GetCaloMaterial(WorldMatIndex),"Run4AssemblyLV");
-        auto rotation = new G4RotationMatrix(); rotation->rotateY(run4TiltY_);
-        new G4PVPlacement(rotation,run4Origin_,assembly,"Run4AssemblyPV",world,false,0,ifcheckOverlaps);
+        const auto localToWorld = Run4LocalToWorld();
+        // G4PVPlacement's rotation pointer describes the placed frame, as in FASER.
+        // Its inverse maps detector-local coordinates into world coordinates.
+        auto placementRotation = new G4RotationMatrix(localToWorld.inverse());
+        new G4PVPlacement(placementRotation,run4Origin_,assembly,"Run4AssemblyPV",world,false,0,ifcheckOverlaps);
         run4AHCAL_ = std::make_unique<AHCAL>(ahcalConfig_);
         run4AHCAL_->Construct(assembly,0,GetCaloMaterial(PlasticSciHCAL),GetCaloMaterial(Steel),
                               GetCaloMaterial(FR4),GetCaloMaterial(ESR),ifcheckOverlaps);
@@ -347,14 +350,20 @@ namespace SimCalModule
             for (size_t i=0; i<run4Muon_->StationCenters().size(); ++i) {
                 const double z = run4Muon_->StationCenters()[i];
                 G4cout << "[Run4] station " << i << " localZ=" << z/mm
-                       << " mm world=" << (run4Origin_+(*rotation)*G4ThreeVector(0,0,z))/mm << G4endl;
+                       << " mm world=" << (run4Origin_+localToWorld*G4ThreeVector(0,0,z))/mm << G4endl;
             }
             for (size_t i=0; i<run4Muon_->MagnetCenters().size(); ++i) {
                 const double z = run4Muon_->MagnetCenters()[i];
                 G4cout << "[Run4] magnet " << i << " localZ=" << z/mm
-                       << " mm world=" << (run4Origin_+(*rotation)*G4ThreeVector(0,0,z))/mm << G4endl;
+                       << " mm world=" << (run4Origin_+localToWorld*G4ThreeVector(0,0,z))/mm << G4endl;
             }
         }
+    }
+
+    G4RotationMatrix DetectorConstruction::Run4LocalToWorld() const {
+        G4RotationMatrix placementRotation;
+        placementRotation.rotateY(run4TiltY_);
+        return placementRotation.inverse();
     }
 
     void DetectorConstruction::NotifyGeometryChanged() {
@@ -394,7 +403,12 @@ namespace SimCalModule
             << ",\"layerGap_mm\":" << ahcalConfig_.uniformLayer.gap/mm
             << ",\"ahcalUpstreamFace_mm\":0,\"ahcalDownstreamFace_mm\":" << ahcalConfig_.totalLength()/mm
             << ",\"assemblyOrigin_mm\":[" << run4Origin_.x()/mm << "," << run4Origin_.y()/mm << "," << run4Origin_.z()/mm << "]"
-            << ",\"assemblyTiltY_rad\":" << run4TiltY_ << ",\"muonEnabled\":" << (muonEnabled_ ? "true" : "false");
+            << ",\"assemblyTiltY_rad\":" << run4TiltY_;
+        const auto localToWorld = Run4LocalToWorld();
+        out << ",\"assemblyLocalToWorld\":[" << localToWorld.xx() << "," << localToWorld.xy() << "," << localToWorld.xz()
+            << "," << localToWorld.yx() << "," << localToWorld.yy() << "," << localToWorld.yz()
+            << "," << localToWorld.zx() << "," << localToWorld.zy() << "," << localToWorld.zz() << "]"
+            << ",\"muonEnabled\":" << (muonEnabled_ ? "true" : "false");
         out << ",\"layers\":[";
         for (int i=0;i<ahcalConfig_.nLayers;++i) {
             const auto l=ahcalConfig_.layer(i);
@@ -559,8 +573,7 @@ namespace SimCalModule
                 if (!fMDTSD.Get()) fMDTSD.Put(new MDTSD("/Run4/MDTSD",muonConfig_));
                 G4SDManager::GetSDMpointer()->AddNewDetector(fMDTSD.Get());
                 SetSensitiveDetector(run4Muon_->GasVolume(),fMDTSD.Get());
-                G4RotationMatrix rotation; rotation.rotateY(run4TiltY_);
-                auto* field = new Run4Geant4Field(run4FieldModel_,rotation,run4Origin_);
+                auto* field = new Run4Geant4Field(run4FieldModel_,Run4LocalToWorld(),run4Origin_);
                 auto* manager = new G4FieldManager(field);
                 manager->CreateChordFinder(field);
                 run4Muon_->MagnetVolume()->SetFieldManager(manager,true);
