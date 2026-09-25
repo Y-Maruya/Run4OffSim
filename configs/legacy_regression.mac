@@ -1,0 +1,5 @@
+/control/verbose 0
+/generator/inputFileName ../run/muon.gfaser.root
+/generator/outputFileName legacy_regression.root
+/run/initialize
+/run/beamOn 1

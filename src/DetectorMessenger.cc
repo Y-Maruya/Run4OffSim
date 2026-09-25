@@ -7,6 +7,7 @@
 #include "G4UIcmdWithAnInteger.hh"
 #include "G4UIcmdWithABool.hh"
 #include "G4UIcmdWithAString.hh"
+#include "G4UIcmdWith3VectorAndUnit.hh"
 
 namespace SimCalModule
 {
@@ -85,10 +86,70 @@ namespace SimCalModule
         fHcalStepTimeLimitCmd->SetDefaultUnit("ns");
         fHcalStepTimeLimitCmd->SetToBeBroadcasted(false);
         fHcalStepTimeLimitCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+        for (const char* path : {"/run4/", "/run4/ahcal/", "/run4/muon/", "/run4/assembly/"})
+            run4Dirs_.push_back(new G4UIdirectory(path));
+        auto addLength = [this](const char* path, double& value) {
+            auto* cmd = new G4UIcmdWithADoubleAndUnit(path,this);
+            cmd->SetDefaultUnit("mm");
+            cmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+            run4Commands_.push_back(cmd);
+            run4Setters_[cmd] = [this,cmd,&value](G4String input) {
+                value = cmd->GetNewDoubleValue(input);
+                calDetector->NotifyGeometryChanged();
+            };
+        };
+        auto* enable = new G4UIcmdWithABool("/run4/enable",this);
+        enable->AvailableForStates(G4State_PreInit,G4State_Idle);
+        run4Commands_.push_back(enable);
+        run4Setters_[enable] = [this,enable](G4String input) { calDetector->SetRun4Enabled(enable->GetNewBoolValue(input)); };
+        auto* muonEnable = new G4UIcmdWithABool("/run4/muon/enable",this);
+        muonEnable->AvailableForStates(G4State_PreInit,G4State_Idle);
+        run4Commands_.push_back(muonEnable);
+        run4Setters_[muonEnable] = [this,muonEnable](G4String input) { calDetector->SetMuonEnabled(muonEnable->GetNewBoolValue(input)); };
+        auto* layers = new G4UIcmdWithAnInteger("/run4/ahcal/nLayers",this);
+        layers->AvailableForStates(G4State_PreInit,G4State_Idle);
+        run4Commands_.push_back(layers);
+        run4Setters_[layers] = [this,layers](G4String input) {
+            calDetector->Run4AHCALConfig().nLayers=layers->GetNewIntValue(input);
+            calDetector->NotifyGeometryChanged();
+        };
+        auto& a = calDetector->Run4AHCALConfig();
+        addLength("/run4/ahcal/sizeX",a.sizeX);
+        addLength("/run4/ahcal/sizeY",a.sizeY);
+        addLength("/run4/ahcal/cellSizeX",a.cellSizeX);
+        addLength("/run4/ahcal/cellSizeY",a.cellSizeY);
+        addLength("/run4/ahcal/scintillatorThickness",a.uniformLayer.scintillatorThickness);
+        addLength("/run4/ahcal/absorberThickness",a.uniformLayer.absorberThickness);
+        addLength("/run4/ahcal/pcbThickness",a.uniformLayer.pcbThickness);
+        addLength("/run4/ahcal/coverThickness",a.uniformLayer.coverThickness);
+        addLength("/run4/ahcal/interLayerGap",a.uniformLayer.gap);
+        auto& m = calDetector->Run4MuonConfig();
+        addLength("/run4/muon/gapFromAHCAL",m.gapFromAHCAL);
+        auto* field = new G4UIcmdWithADoubleAndUnit("/run4/muon/field",this);
+        field->SetDefaultUnit("tesla");
+        field->AvailableForStates(G4State_PreInit,G4State_Idle);
+        run4Commands_.push_back(field);
+        run4Setters_[field] = [this,field,&m](G4String input) { m.fieldMagnitude=field->GetNewDoubleValue(input); calDetector->NotifyGeometryChanged(); };
+        auto* position = new G4UIcmdWith3VectorAndUnit("/run4/assembly/position",this);
+        position->SetDefaultUnit("mm");
+        position->AvailableForStates(G4State_PreInit,G4State_Idle);
+        run4Commands_.push_back(position);
+        run4Setters_[position] = [this,position](G4String input) { calDetector->SetRun4Origin(position->GetNew3VectorValue(input)); };
+        auto* tilt = new G4UIcmdWithADoubleAndUnit("/run4/assembly/tiltY",this);
+        tilt->SetDefaultUnit("deg");
+        tilt->AvailableForStates(G4State_PreInit,G4State_Idle);
+        run4Commands_.push_back(tilt);
+        run4Setters_[tilt] = [this,tilt](G4String input) { calDetector->SetRun4TiltY(tilt->GetNewDoubleValue(input)); };
+
     }
 
     DetectorMessenger::~DetectorMessenger()
     {
+        for (auto* command : run4Commands_) delete command;
+        for (auto* directory : run4Dirs_) delete directory;
+        delete fHcalSensitiveThickCmd;
+        delete fHcalPassiveThickCmd;
         delete fHcalCellNumXCmd;
         delete fHcalCellNumYCmd;
         delete fHcalLayerNumCmd;
@@ -103,6 +164,8 @@ namespace SimCalModule
 
     void DetectorMessenger::SetNewValue(G4UIcommand *cmd, G4String newValue)
     {
+        auto run4 = run4Setters_.find(cmd);
+        if (run4 != run4Setters_.end()) { run4->second(newValue); return; }
         if (cmd == fHcalCellNumXCmd)
         {
             calDetector->SetHcalCellNumberX(fHcalCellNumXCmd->GetNewIntValue(newValue));

@@ -7,6 +7,7 @@
 #include "G4UnitsTable.hh"
 
 #include "TROOT.h"
+#include "TObjString.h"
 
 namespace SimCalModule
 {
@@ -28,7 +29,10 @@ namespace SimCalModule
         }
         if (G4RunManager::GetRunManager()->GetRunManagerType() != G4RunManager::masterRM)
         {
-            G4String rootFileName = fPrimaryGen->GetInputFileName().substr(0,fPrimaryGen->GetInputFileName().find(".root"))+"_calo_s0003";
+            G4String rootFileName = fPrimaryGen->GetOutputFileName();
+            const bool explicitOutput = !rootFileName.empty();
+            if (!explicitOutput) rootFileName = fPrimaryGen->GetInputFileName().substr(0,fPrimaryGen->GetInputFileName().find(".root"))+"_calo_s0003";
+            else if (rootFileName.size() >= 5 && rootFileName.substr(rootFileName.size()-5) == ".root") rootFileName.erase(rootFileName.size()-5);
             if (G4RunManager::GetRunManager()->GetRunManagerType() == G4RunManager::workerRM)
                 rootFileName += "_t" + std::to_string(G4Threading::G4GetThreadId());
             rootFileName += ".root";
@@ -38,6 +42,35 @@ namespace SimCalModule
             }
             fileRun = TFile::Open(rootFileName, "RECREATE");
             treeEvt = new TTree("treeEvt", "Info stored at Event level");
+            const auto* detector = static_cast<const DetectorConstruction*>(G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+            TObjString geometry(detector->GeometryJSON().c_str());
+            geometry.Write("Run4GeometryConfig");
+            treeEvt->Branch("vecAHCALLayer",&vecAHCALLayer);
+            treeEvt->Branch("vecAHCALCellX",&vecAHCALCellX);
+            treeEvt->Branch("vecAHCALCellY",&vecAHCALCellY);
+            treeEvt->Branch("vecMDTStation",&mdt_.station);
+            treeEvt->Branch("vecMDTPlane",&mdt_.plane);
+            treeEvt->Branch("vecMDTTube",&mdt_.tube);
+            treeEvt->Branch("vecMDTTrackID",&mdt_.trackID);
+            treeEvt->Branch("vecMDTParentID",&mdt_.parentID);
+            treeEvt->Branch("vecMDTPDG",&mdt_.pdg);
+            treeEvt->Branch("vecMDTTubeX",&mdt_.tubeX);
+            treeEvt->Branch("vecMDTTubeY",&mdt_.tubeY);
+            treeEvt->Branch("vecMDTTubeZ",&mdt_.tubeZ);
+            treeEvt->Branch("vecMDTClosestX",&mdt_.closestX);
+            treeEvt->Branch("vecMDTClosestY",&mdt_.closestY);
+            treeEvt->Branch("vecMDTClosestZ",&mdt_.closestZ);
+            treeEvt->Branch("vecMDTTrueX",&mdt_.trueX);
+            treeEvt->Branch("vecMDTTrueY",&mdt_.trueY);
+            treeEvt->Branch("vecMDTTrueZ",&mdt_.trueZ);
+            treeEvt->Branch("vecMDTTruePx",&mdt_.truePx);
+            treeEvt->Branch("vecMDTTruePy",&mdt_.truePy);
+            treeEvt->Branch("vecMDTTruePz",&mdt_.truePz);
+            treeEvt->Branch("vecMDTDriftRadius",&mdt_.driftRadius);
+            treeEvt->Branch("vecMDTTrueDriftRadius",&mdt_.trueDriftRadius);
+            treeEvt->Branch("vecMDTHitX",&mdt_.hitX);
+            treeEvt->Branch("vecMDTTime",&mdt_.time);
+            treeEvt->Branch("vecMDTEdep",&mdt_.edep);
             treeEvt->Branch("EvtID", &EvtID, "EvtID/I");
             treeEvt->Branch("ParticleEnergy", &ParticleEnergy, "ParticleEnergy/D");
             treeEvt->Branch("Interaction_x", &Interaction_x, "Interaction_x/D");
@@ -127,6 +160,67 @@ namespace SimCalModule
             delete treeEvt;
             fileRun->Close();
             delete fileRun;
+        }
+    }
+
+    void RunAction::SetMDTHits(const std::vector<MDTHit>& hits) {
+        mdt_.station.clear();
+        mdt_.plane.clear();
+        mdt_.tube.clear();
+        mdt_.trackID.clear();
+        mdt_.parentID.clear();
+        mdt_.pdg.clear();
+        mdt_.tubeX.clear();
+        mdt_.tubeY.clear();
+        mdt_.tubeZ.clear();
+        mdt_.closestX.clear();
+        mdt_.closestY.clear();
+        mdt_.closestZ.clear();
+        mdt_.trueX.clear();
+        mdt_.trueY.clear();
+        mdt_.trueZ.clear();
+        mdt_.truePx.clear();
+        mdt_.truePy.clear();
+        mdt_.truePz.clear();
+        mdt_.driftRadius.clear();
+        mdt_.trueDriftRadius.clear();
+        mdt_.hitX.clear();
+        mdt_.time.clear();
+        mdt_.edep.clear();
+        for (const auto& hit : hits) {
+            mdt_.station.push_back(hit.stationID);
+            mdt_.plane.push_back(hit.planeID);
+            mdt_.tube.push_back(hit.tubeID);
+            mdt_.trackID.push_back(hit.trackID);
+            mdt_.parentID.push_back(hit.parentID);
+            mdt_.pdg.push_back(hit.pdgID);
+            mdt_.tubeX.push_back(hit.tubeCenter.x()/mm);
+            mdt_.tubeY.push_back(hit.tubeCenter.y()/mm);
+            mdt_.tubeZ.push_back(hit.tubeCenter.z()/mm);
+            mdt_.closestX.push_back(hit.closestPosition.x()/mm);
+            mdt_.closestY.push_back(hit.closestPosition.y()/mm);
+            mdt_.closestZ.push_back(hit.closestPosition.z()/mm);
+            mdt_.trueX.push_back(hit.truePosition.x()/mm);
+            mdt_.trueY.push_back(hit.truePosition.y()/mm);
+            mdt_.trueZ.push_back(hit.truePosition.z()/mm);
+            mdt_.truePx.push_back(hit.trueMomentum.x()/GeV);
+            mdt_.truePy.push_back(hit.trueMomentum.y()/GeV);
+            mdt_.truePz.push_back(hit.trueMomentum.z()/GeV);
+            mdt_.driftRadius.push_back(hit.measuredDriftRadius/mm);
+            mdt_.trueDriftRadius.push_back(hit.trueDriftRadius/mm);
+            mdt_.hitX.push_back(hit.hitX/mm);
+            mdt_.time.push_back(hit.driftTime/ns);
+            mdt_.edep.push_back(hit.energyDeposit/MeV);
+        }
+    }
+    void RunAction::SetAHCALIndices(const std::vector<G4int>& ids, const AHCALGeometryConfig* config) {
+        vecAHCALLayer.clear(); vecAHCALCellX.clear(); vecAHCALCellY.clear();
+        if (!config) return;
+        for (int id : ids) {
+            const auto index = DecodeAHCALCellID(id,*config);
+            vecAHCALLayer.push_back(index.layer);
+            vecAHCALCellX.push_back(index.ix);
+            vecAHCALCellY.push_back(index.iy);
         }
     }
 

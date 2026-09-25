@@ -12,6 +12,7 @@
 
 #include "FTFP_BERT.hh"
 #include "G4DecayPhysics.hh"
+#include "G4StepLimiterPhysics.hh"
 #include "Randomize.hh"
 #include "Pythia8DecayerPhysics.hh"
 #include "G4GDMLParser.hh"
@@ -97,6 +98,7 @@ int main(int argc, char **argv)
       exit(42);
     }
     
+    physicsList->RegisterPhysics(new G4StepLimiterPhysics());
     runManager->SetUserInitialization(physicsList);
     // auto physicsList = new FTFP_BERT;
     // physicsList->RegisterPhysics(new G4DecayPhysics());

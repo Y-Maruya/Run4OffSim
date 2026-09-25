@@ -1,0 +1,13 @@
+/control/verbose 1
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/run4/enable true
+/generator/mode gun
+/generator/outputFileName run4_default.root
+/gun/particle mu-
+/gun/energy 100 GeV
+/gun/position 0 0 -100 mm
+/gun/direction 0 0 1
+/run/initialize
+/run/beamOn 1

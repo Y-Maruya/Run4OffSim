@@ -34,6 +34,9 @@ namespace SimCalModule
       virtual void GeneratePrimaries(G4Event*);
       void SetInputFileName(G4String name);
       G4String GetInputFileName() const; // Add const
+      void SetMode(const G4String& mode);
+      void SetOutputFileName(const G4String& name) { fOutputFileName=name; }
+      G4String GetOutputFileName() const { return fOutputFileName; }
       void SetFixedPrimaryVertexPosition(G4bool fixed);
       void SetPrimaryVertexPosition(G4ThreeVector position);
       void SetCCNue(G4bool ccnue);
@@ -56,6 +59,8 @@ namespace SimCalModule
       RunAction* fRunAction;
       G4ParticleGun* fpParticleGun;
       G4String fInputFileName;
+      G4String fMode;
+      G4String fOutputFileName;
       TFile* fInputFile;
       TTree* fInputTree;
       G4bool fFixedPrimaryVertexPosition;

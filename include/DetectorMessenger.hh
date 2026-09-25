@@ -3,6 +3,9 @@
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
+#include <functional>
+#include <map>
+#include <vector>
 
 class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
@@ -37,6 +40,9 @@ namespace SimCalModule
         G4UIcmdWithADoubleAndUnit *fIntermediateObjThickCmd;
         G4UIcmdWithABool *fConcreteCmd;
         G4UIcmdWithADoubleAndUnit *fHcalStepTimeLimitCmd;
+        std::vector<G4UIcommand*> run4Commands_;
+        std::vector<G4UIdirectory*> run4Dirs_;
+        std::map<G4UIcommand*,std::function<void(G4String)>> run4Setters_;
     };
 }
 

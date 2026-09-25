@@ -1,0 +1,5 @@
+/control/execute configs/run4_default_geometry.mac
+/run4/muon/field 0 tesla
+/generator/outputFileName run4_field_off.root
+/run/initialize
+/run/beamOn 1

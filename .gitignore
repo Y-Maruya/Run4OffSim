@@ -11,3 +11,9 @@
 /script/*/out
 /mac
 /*/.venv/*
+# Generated simulation and reconstruction products
+*.root
+*.log
+*.pcm
+
+/run/*_interaction.txt

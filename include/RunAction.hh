@@ -7,6 +7,8 @@
 #include "PrimaryGenerator.hh"
 #include "TFile.h"
 #include "TTree.h"
+#include "MDTHit.hh"
+#include "AHCALGeometryConfig.hh"
 
 namespace SimCalModule
 {
@@ -73,6 +75,32 @@ namespace SimCalModule
         vecPlane_primary_Dmeson_Data
     };
 
+    struct MDTRootVectors {
+        std::vector<int> station;
+        std::vector<int> plane;
+        std::vector<int> tube;
+        std::vector<int> trackID;
+        std::vector<int> parentID;
+        std::vector<int> pdg;
+        std::vector<double> tubeX;
+        std::vector<double> tubeY;
+        std::vector<double> tubeZ;
+        std::vector<double> closestX;
+        std::vector<double> closestY;
+        std::vector<double> closestZ;
+        std::vector<double> trueX;
+        std::vector<double> trueY;
+        std::vector<double> trueZ;
+        std::vector<double> truePx;
+        std::vector<double> truePy;
+        std::vector<double> truePz;
+        std::vector<double> driftRadius;
+        std::vector<double> trueDriftRadius;
+        std::vector<double> hitX;
+        std::vector<double> time;
+        std::vector<double> edep;
+    };
+
     class EventAction;
     class PrimaryGenerator;
 
@@ -85,6 +113,8 @@ namespace SimCalModule
         void BeginOfRunAction(const G4Run *) override;
         void EndOfRunAction(const G4Run *) override;
         void FillEvent();
+        void SetMDTHits(const std::vector<MDTHit>& hits);
+        void SetAHCALIndices(const std::vector<G4int>& ids, const AHCALGeometryConfig* config);
         void TransferData(G4int, SimuData);
         void TransferData(G4double, SimuData);
         void TransferData(std::vector<G4int>, SimuData);
@@ -94,6 +124,8 @@ namespace SimCalModule
         PrimaryGenerator *fPrimaryGen;
         TFile *fileRun;
         TTree *treeEvt;
+        MDTRootVectors mdt_;
+        std::vector<int> vecAHCALLayer, vecAHCALCellX, vecAHCALCellY;
         G4int EvtID;
         G4double ParticleEnergy;
         G4int ftagNulabel;

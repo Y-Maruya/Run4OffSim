@@ -19,6 +19,8 @@ namespace SimCalModule
             fPrimaryGenerator(primaryGenerator),
             fDirectory(new G4UIdirectory("/generator/")),
             fInputFileName(new G4UIcmdWithAString("/generator/inputFileName", this)),
+            fMode(new G4UIcmdWithAString("/generator/mode",this)),
+            fOutputFileName(new G4UIcmdWithAString("/generator/outputFileName",this)),
             fFixedPrimaryVertexPosition(new G4UIcmdWithABool("/generator/FixedPrimaryVertexPosition", this)),
             fPrimaryVertexPosition(new G4UIcmdWith3VectorAndUnit("/generator/PrimaryVertexPosition", this)),
             fCCNue(new G4UIcmdWithABool("/generator/CCNue", this)),
@@ -26,6 +28,10 @@ namespace SimCalModule
             fCCNutau(new G4UIcmdWithABool("/generator/CCNutau", this)),
             fNC(new G4UIcmdWithABool("/generator/NC", this))
         {
+        fMode->SetGuidance("Set generator mode: root or gun");
+        fMode->AvailableForStates(G4State_PreInit,G4State_Idle);
+        fOutputFileName->SetGuidance("Set ROOT output file name");
+        fOutputFileName->AvailableForStates(G4State_PreInit,G4State_Idle);
         fInputFileName->SetGuidance("Set input file name");
         fInputFileName->SetParameterName("inputFileName", true,true);
         fInputFileName->AvailableForStates(G4State_PreInit, G4State_Idle);
@@ -60,6 +66,8 @@ namespace SimCalModule
     GeneratorMessenger::~GeneratorMessenger()
     {
         delete fInputFileName;
+        delete fMode;
+        delete fOutputFileName;
         delete fFixedPrimaryVertexPosition;
         delete fPrimaryVertexPosition;
         delete fCCNue;
@@ -71,7 +79,9 @@ namespace SimCalModule
 
     void GeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
     {
-        if(command == fInputFileName)
+        if (command == fMode) { fPrimaryGenerator->SetMode(newValue); }
+        else if (command == fOutputFileName) { fPrimaryGenerator->SetOutputFileName(newValue); }
+        else if(command == fInputFileName)
         {
             fPrimaryGenerator->SetInputFileName(newValue);
             std::string outputFileName = newValue.substr(0,newValue.find(".root"))+"_interaction.txt";

@@ -1,0 +1,8 @@
+/control/execute configs/run4_default_geometry.mac
+/run4/ahcal/sizeX 900 mm
+/run4/ahcal/sizeY 900 mm
+/run4/ahcal/cellSizeX 30 mm
+/run4/ahcal/cellSizeY 30 mm
+/generator/outputFileName run4_small_cells.root
+/run/initialize
+/run/beamOn 1

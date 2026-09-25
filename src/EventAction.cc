@@ -171,6 +171,15 @@ namespace SimCalModule
         fRunAction->TransferData(vecPlane_trackID, vecPlane_trackID_Data);
         fRunAction->TransferData(vecPlane_primary_Dmeson, vecPlane_primary_Dmeson_Data);
 
+        const auto* detector = static_cast<const DetectorConstruction*>(G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+        if (detector->IsRun4()) {
+            fRunAction->SetAHCALIndices(vecHcalCellID,&detector->Run4AHCALConfig());
+            if (auto* mdt = detector->GetMDTSD()) fRunAction->SetMDTHits(mdt->Hits());
+            else fRunAction->SetMDTHits({});
+        } else {
+            fRunAction->SetAHCALIndices({},nullptr);
+            fRunAction->SetMDTHits({});
+        }
         fRunAction->FillEvent();
     }
 

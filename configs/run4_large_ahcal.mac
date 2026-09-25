@@ -1,0 +1,6 @@
+/control/execute configs/run4_default_geometry.mac
+/run4/ahcal/sizeX 800 mm
+/run4/ahcal/sizeY 800 mm
+/generator/outputFileName run4_large_ahcal.root
+/run/initialize
+/run/beamOn 1

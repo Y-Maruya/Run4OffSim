@@ -8,6 +8,8 @@
 #include "G4VProcess.hh"
 #include "G4RunManager.hh"
 #include "DetectorConstruction.hh"
+#include <cmath>
+#include <algorithm>
 
 namespace SimCalModule
 {
@@ -46,8 +48,16 @@ namespace SimCalModule
         G4StepPoint *thePrePoint = aStep->GetPreStepPoint();
         G4StepPoint *thePostPoint = aStep->GetPostStepPoint();
         G4int copyNo =0;
-        // std::cout << "name: " << thePrePoint->GetPhysicalVolume()->GetName() << std::endl;
-        if (thePrePoint->GetPhysicalVolume()->GetName()=="HCALVetoPhysical" || thePrePoint->GetPhysicalVolume()->GetName()=="HCALDownstreamPhysical"){
+        if (detector->IsRun4()) {
+            const auto& config = detector->Run4AHCALConfig();
+            const int layer = thePrePoint->GetTouchableHandle()->GetCopyNumber(0);
+            const auto midpoint = (thePrePoint->GetPosition()+thePostPoint->GetPosition())/2;
+            const auto local = thePrePoint->GetTouchableHandle()->GetHistory()->GetTopTransform().TransformPoint(midpoint);
+            const int ix = static_cast<int>(std::floor((local.x()+config.sizeX/2)/config.cellSizeX));
+            const int iy = static_cast<int>(std::floor((local.y()+config.sizeY/2)/config.cellSizeY));
+            if (ix < 0 || ix >= config.nCellsX() || iy < 0 || iy >= config.nCellsY()) return false;
+            copyNo = EncodeAHCALCellID({layer,ix,iy},config);
+        } else if (thePrePoint->GetPhysicalVolume()->GetName()=="HCALVetoPhysical" || thePrePoint->GetPhysicalVolume()->GetName()=="HCALDownstreamPhysical"){
             copyNo = thePrePoint->GetPhysicalVolume()->GetCopyNo();
         }else{
             copyNo = thePrePoint->GetTouchableHandle()->GetCopyNumber(2);

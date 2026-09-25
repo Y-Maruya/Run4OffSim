@@ -1,0 +1,5 @@
+/control/execute configs/run4_default_geometry.mac
+/gun/particle mu+
+/generator/outputFileName run4_mu_plus.root
+/run/initialize
+/run/beamOn 1

@@ -1,0 +1,6 @@
+/control/execute configs/run4_default_geometry.mac
+/run4/ahcal/nLayers 60
+/run4/ahcal/absorberThickness 15 mm
+/generator/outputFileName run4_60_layers.root
+/run/initialize
+/run/beamOn 1

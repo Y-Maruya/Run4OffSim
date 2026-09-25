@@ -89,3 +89,50 @@ add_custom_target(CalorimeterModule DEPENDS SimCalModule_300mmFe)
 #
 set(CMAKE_INSTALL_PREFIX ${PROJECT_SOURCE_DIR}/)
 install(TARGETS SimCalModule DESTINATION bin)
+
+# The simulation remains independent of GenFit. The optional reconstruction
+# builds GenFit into the build directory unless GENFIT_ROOT is supplied.
+option(BUILD_MDT_RECO "Build standalone MDT reconstruction" OFF)
+set(GENFIT_ROOT "" CACHE PATH "Preinstalled GenFit prefix; empty builds a local copy")
+if(BUILD_MDT_RECO)
+  if(NOT GENFIT_ROOT)
+    set(_genfit_libdir lib64)
+    include(ExternalProject)
+    set(GENFIT_ROOT "${CMAKE_CURRENT_BINARY_DIR}/_deps/genfit-install")
+    file(MAKE_DIRECTORY "${GENFIT_ROOT}/include")
+    ExternalProject_Add(genfit_external
+      GIT_REPOSITORY https://github.com/GenFit/GenFit.git
+      GIT_TAG 1eceeb70a6fce8e32001639241a4dccae39c4789
+      PREFIX "${CMAKE_CURRENT_BINARY_DIR}/_deps/genfit"
+      UPDATE_DISCONNECTED TRUE
+      PATCH_COMMAND ${CMAKE_COMMAND} -E rm -f <SOURCE_DIR>/cmake/FindEigen3.cmake
+      CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${GENFIT_ROOT} -DBUILD_TESTING=OFF
+                 -DCMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}
+      BUILD_BYPRODUCTS "${GENFIT_ROOT}/lib64/libgenfit2.so"
+    )
+  else()
+    if(EXISTS "${GENFIT_ROOT}/lib64/libgenfit2.so")
+      set(_genfit_libdir lib64)
+    else()
+      set(_genfit_libdir lib)
+    endif()
+  endif()
+  add_library(GenFit::genfit2 SHARED IMPORTED GLOBAL)
+  set_target_properties(GenFit::genfit2 PROPERTIES
+    IMPORTED_LOCATION "${GENFIT_ROOT}/${_genfit_libdir}/libgenfit2.so"
+    INTERFACE_INCLUDE_DIRECTORIES "${GENFIT_ROOT}/include")
+  if(TARGET genfit_external)
+    add_dependencies(GenFit::genfit2 genfit_external)
+  endif()
+  add_executable(MDTReco reconstruction/MDTRecoMain.cc reconstruction/MDTTrackFitter.cc reconstruction/TruthMDTTrackBuilder.cc src/MuonFieldModel.cc)
+  target_include_directories(MDTReco PRIVATE ${PROJECT_SOURCE_DIR}/include ${PROJECT_SOURCE_DIR}/reconstruction)
+  target_link_libraries(MDTReco PRIVATE GenFit::genfit2 ROOT::Core ROOT::RIO ROOT::Tree ROOT::Physics ROOT::Geom)
+  enable_testing()
+  add_executable(FieldAdaptersTest tests/FieldAdaptersTest.cc src/Run4Field.cc src/MuonFieldModel.cc)
+  target_include_directories(FieldAdaptersTest PRIVATE ${PROJECT_SOURCE_DIR}/include ${PROJECT_SOURCE_DIR}/reconstruction)
+  target_link_libraries(FieldAdaptersTest PRIVATE GenFit::genfit2 ${Geant4_LIBRARIES} ROOT::Core ROOT::Physics)
+  add_test(NAME FieldAdapters COMMAND FieldAdaptersTest)
+endif()
+
+# Keep example macros available when running from the build directory.
+file(COPY ${PROJECT_SOURCE_DIR}/configs DESTINATION ${PROJECT_BINARY_DIR})

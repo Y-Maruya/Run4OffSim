@@ -25,6 +25,8 @@ namespace SimCalModule
         PrimaryGenerator* fPrimaryGenerator;
         G4UIdirectory* fDirectory;
         G4UIcmdWithAString* fInputFileName;
+        G4UIcmdWithAString* fMode;
+        G4UIcmdWithAString* fOutputFileName;
         G4UIcmdWithABool* fFixedPrimaryVertexPosition;
         G4UIcmdWith3VectorAndUnit* fPrimaryVertexPosition;
         G4UIcmdWithABool* fCCNue;

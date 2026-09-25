@@ -1,63 +1,65 @@
-# SimCalModule
+# Run4OffSim
 
-Writen by Baohua Qi, modified by Hongbin Diao
+Geant4/ROOT simulation of a configurable Run-4 AHCAL and a downstream MDT muon spectrometer. This repository has independent Git history; its initial source was the tracked `ahcal-simulation` revision `d66a48dac34bcb99286d69e35a567a7b7bd8937a`. The original calorimeter geometry remains available as the default legacy mode.
 
-## Introduction
+## Build and run
 
-This Geant4 simulation toolkit helps you to understand shower profiles with high granularity calorimeters. The ECAL and HCAL modules have been realized, as well as upstream and intermediate materials (optional).
+The CERN LCG environment supplies Geant4, ROOT, and Pythia8. From the repository root:
 
-* Change variables in ***DetectorConstruction.cc*** to modify geometry.
-* Use optional UI commands in ***run.mac*** to perform customized runs.
-* Change number of CPU cores (threads) you want to use in ***SimCalModule.cc***, or with UI commands.
-* Basic usage: `./SimCalModule [MacFile] [FixedRamdonNumber(Optional)] [OutputGDMLFileName(Optional)]`
-
-## Compile
-```
-cd [Dir]
-mkdir build && cd build
-cmake ..
-make
-```
-## Environment
-```
+```sh
 source setup_LCG.sh
+cmake -S . -B build -DWITH_GEANT4_UIVIS=OFF
+cmake --build build -j4
+cd build
+./SimCalModule configs/run4_default.mac 12345
 ```
-## Usage
-Some scripts in *script* can be used. 
 
-* ***create_job.sh*** is to create simulation jobs.
-* ***run.sh*** is to convert root file format and digitize, and you can comment some line to adjust it.
-* ***BeamDataStructure.cxx*** is to convert root file format, which is used in ***run.sh***
+For standalone MDT reconstruction, configure with `-DBUILD_MDT_RECO=ON`. CMake builds a pinned GenFit locally in `build/_deps` (network access is needed on the first build), or accepts an existing installation via `-DGENFIT_ROOT=/path/to/prefix`. GenFit is not needed for the default simulation build.
 
-## Root File Format
-* ***EventNum***: enent number.
-* ***DetectorID***: not used.
-* ***Energy_HCAL***: total depesit energy.
-* ***Hit_Energy***: depesit energy in one cell.
-* ***Hit_Time***: hit time of hit cell.
-* ***Hit_X(Y,Z)***: x(y,z) position of the hit cell. 
+```sh
+cmake -S . -B build -DWITH_GEANT4_UIVIS=OFF -DBUILD_MDT_RECO=ON
+cmake --build build -j4
+cd build
+./SimCalModule configs/run4_default.mac 12345
+./MDTReco run4_default.root run4_default_reco.root
+```
 
-## Notes
- 
-* This toolkit is highly recommended to be compiled with Geant4 version 11.0 or later, since shell commands are used under the multithreading mode, which will be wrongly executed with old versions. If you are now using version 10.7, please uncomment the line with the declaration of **SerialOnly RunManager** in ***SimCalModule.cc***, and the followed lines related to multithreading need to be commented out. As shown:
-  ```c++
-  auto runManager = G4RunManagerFactory::CreateRunManager(G4RunManagerType::SerialOnly);
-  // auto runManager = G4RunManagerFactory::CreateRunManager();
-  // G4int nThreads = std::min(G4Threading::G4GetNumberOfCores(), 6);
-  // runManager->SetNumberOfThreads(nThreads);
-  ```
-* If you do not manually set a random number, the random number will be based on the system time. However, when submitting jobs to HTCondor, this number may be the same, so the following changes can be made in ***SimCalModule.cc***:
-  ```c++
-  seed = atoi(argv[2]) * seed;
-  ```
+`tests/run_validation.sh` builds with reconstruction enabled and runs the provided geometry, field, single-muon, and legacy checks. It writes outputs in `build/`.
 
-## Change History
+## Geometry configuration
 
-* 2022.12.30: PCB now needs to be placed manully. A basic cell is composed of active, passive and attached materials (real PCB for crossed bars ECAL).
-* 2023.06.25: General bug fixes and code improvements. Add GSHCAL setup, StepTimeLimit commands.
-* 2023.11.13: General bug fixes and code improvements. Add cover to calorimeters. The default setting changed to ScW ECAL and AHCAL CERN beamteat simulation.
-* 2024: Add trigger detector and copper in PCB.
+Run-4 mode is enabled in a macro with `/run4/enable true`; without this command, the original physical-tile AHCAL configuration is used. Run-4 commands must be set before `/run/initialize`. The ready-to-run examples are in `configs/`, including changes to detector size, cell size, scintillator thickness, and layer count, plus opposite-charge and field-off muons.
 
-## Known issues
+| Command | Default |
+| --- | ---: |
+| `/run4/ahcal/nLayers` | 40 |
+| `/run4/ahcal/sizeX`, `/run4/ahcal/sizeY` | 720 mm each |
+| `/run4/ahcal/cellSizeX`, `/run4/ahcal/cellSizeY` | 40 mm each |
+| `/run4/ahcal/scintillatorThickness` | 3 mm |
+| `/run4/ahcal/absorberThickness` | 20 mm |
+| `/run4/ahcal/pcbThickness` | 2.5 mm |
+| `/run4/ahcal/coverThickness` | 0.065 mm |
+| `/run4/ahcal/interLayerGap` | 4.5 mm |
+| `/run4/muon/enable` | true |
+| `/run4/muon/gapFromAHCAL` | 250 mm |
+| `/run4/muon/field` | 1.5 tesla |
+| `/run4/assembly/position` | 0 0 0 mm |
+| `/run4/assembly/tiltY` | 0 deg |
 
-* Incorrect RunID output with worker threads when simulating very few events per run (generally less than number of threads) with Geant4 11.1.1.
+The coordinate convention inside the single Run-4 assembly is +Z downstream, +X along the MDT wires, and +Y in the measured bending direction. AHCAL starts at local Z=0. The MDT front is calculated from the AHCAL downstream face plus `gapFromAHCAL`; no second placement adjustment is needed when the calorimeter changes. The assembly position and Y rotation are applied once relative to the world.
+
+`AHCALGeometryConfig` holds the fundamental dimensions and optional per-layer configurations. Each active scintillator layer is a continuous slab. The sensitive detector assigns deposits to virtual X/Y cells using the local step midpoint; a step limit of half a cell reduces boundary errors. Tile wrapping and inter-tile gaps are omitted in Run-4 mode. The legacy mode retains its physical tile geometry. AHCAL sizes must be integer multiples of the cell sizes.
+
+The MDT baseline contains four stations, each with three staggered planes of 34 tubes, and three 400 mm magnets. The tubes run along +X. Its field is defined by `MuonFieldModel` and used by both Geant4 and GenFit adapters. Their interfaces convert Geant4 mm/tesla to GenFit cm/kGauss explicitly. MDT hits are merged per track/station/plane/tube and use the minimum distance to the wire. A Gaussian radius resolution of 0.080 mm and drift velocity of 0.025 mm/ns are applied after merging.
+
+## Output and reconstruction
+
+Simulation ROOT files contain the existing `treeEvt` branches plus explicit `vecAHCALLayer`, `vecAHCALCellX`, and `vecAHCALCellY`. The Run-4 integer cell ID in `vecHcalCellID` is row-major, one-based: `1 + (layer * nCellsY + iy) * nCellsX + ix`; legacy IDs retain their original encoding. The `vecMDT...` branches contain station/plane/tube, measured drift radius/time, wire center, closest position and along-wire coordinate, deposited energy, and Geant4 truth identifiers/kinematics. `TObjString` named `Run4GeometryConfig` stores the full geometry, placement, and field settings as JSON in each simulation and reconstruction file.
+
+`MDTReco` reads the measured MDT radius and tube geometry from `treeEvt`, writes `treeMDTReco` in a separate file, and tests both muon charges with GenFit. It resolves left/right drift ambiguity, forms a magnetic-bend seed, and applies a Kalman fit with convergence and χ²/NDF checks. `TruthMDTTrackBuilder` groups hits by Geant4 `trackID`; this is **truth-assisted pattern recognition**. The fitter itself does not receive truth position or momentum. The result must not be interpreted as realistic tracking efficiency. `MDTRecoMethod` in its ROOT output records this limitation.
+
+`/generator/mode gun` enables Geant4 gun examples without an input file. The default `/generator/mode root` keeps the original ROOT-input generator. `/generator/outputFileName` sets a predictable output filename for either mode.
+
+## Legacy source
+
+The original simulation workflow and `run.mac` remain available. `configs/legacy_regression.mac` runs a sample from the included ROOT input and checks that legacy branches and geometry still work.

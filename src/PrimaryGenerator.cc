@@ -17,6 +17,7 @@
 #include <string>
 #include <cassert>
 #include <filesystem>
+#include <stdexcept>
 #include "EventAction.hh"
 #include "G4RunManager.hh"
 namespace SimCalModule
@@ -25,6 +26,8 @@ namespace SimCalModule
     : fpParticleGun(0),
         fMessenger(nullptr),
         fInputFileName("faser3.10fbInv.1.gfaser.root"),
+        fMode("root"),
+        fOutputFileName(""),
         fInputFile(nullptr),
         fInputTree(nullptr),
         fFixedPrimaryVertexPosition(false),
@@ -69,7 +72,16 @@ namespace SimCalModule
     fNumuCClabel = -1;
     fD_id = -1;
     fPrimary_trackid = -1;
-    // fpParticleGun->GeneratePrimaryVertex(anEvent);
+    if (fMode == "gun") {
+        fpParticleGun->GeneratePrimaryVertex(anEvent);
+        primaryenergy = fpParticleGun->GetParticleEnergy();
+        fPrimaryVertexPosition = fpParticleGun->GetParticlePosition();
+        ftagNulabel = -1;
+        secondaryenergy = 0;
+        secondarypdgid = 0;
+        secondarymomentum_px = secondarymomentum_py = secondarymomentum_pz = 0;
+        return;
+    }
 
     if (!fInputFile) {
         // The input path is configured by a macro after construction, so open it
@@ -245,6 +257,11 @@ namespace SimCalModule
         fInputTree = nullptr;
     }
     fInputFileName = name;
+    }
+
+    void PrimaryGenerator::SetMode(const G4String& mode) {
+        if (mode != "root" && mode != "gun") throw std::invalid_argument("generator mode must be root or gun");
+        fMode=mode;
     }
 
     void PrimaryGenerator::SetFixedPrimaryVertexPosition(G4bool fixed)

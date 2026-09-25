@@ -1,0 +1,5 @@
+/control/execute configs/run4_default_geometry.mac
+/run4/ahcal/scintillatorThickness 5 mm
+/generator/outputFileName run4_thick_scint.root
+/run/initialize
+/run/beamOn 1

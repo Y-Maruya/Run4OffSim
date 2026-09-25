@@ -8,8 +8,14 @@
 #include "CaloUnitVolume.hh"
 #include "HcalUnitSD.hh"
 #include "G4Cache.hh"
+#include "AHCAL.hh"
+#include "MuonSpectrometer.hh"
+#include "Run4Field.hh"
+#include "MDTSD.hh"
 
 #include <vector>
+#include <memory>
+#include <string>
 
 class G4LogicalVolume;
 class G4VPhysicalVolume;
@@ -88,11 +94,24 @@ namespace SimCalModule
         G4int GetHcalModuleType() const { return HcalModuleType; }
         G4double GetHcalStepTimeLimit() const { return HcalStepTimeLimit; }
         G4Material *GetCaloMaterial(MaterialIndex fIndex) const { return MaterialStore[fIndex]; }
+        bool IsRun4() const { return run4Enabled_; }
+        void SetRun4Enabled(bool value) { run4Enabled_ = value; NotifyGeometryChanged(); }
+        void SetMuonEnabled(bool value) { muonEnabled_ = value; NotifyGeometryChanged(); }
+        AHCALGeometryConfig& Run4AHCALConfig() { return ahcalConfig_; }
+        const AHCALGeometryConfig& Run4AHCALConfig() const { return ahcalConfig_; }
+        MuonSpectrometerConfig& Run4MuonConfig() { return muonConfig_; }
+        const MuonSpectrometerConfig& Run4MuonConfig() const { return muonConfig_; }
+        void NotifyGeometryChanged();
+        void SetRun4Origin(const G4ThreeVector& value) { run4Origin_=value; NotifyGeometryChanged(); }
+        void SetRun4TiltY(G4double value) { run4TiltY_=value; NotifyGeometryChanged(); }
+        MDTSD* GetMDTSD() const { return fMDTSD.Get(); }
+        std::string GeometryJSON() const;
 
     private:
         void DefineMaterials();
         void ConstructConcrete(G4LogicalVolume *);
         void ConstructDetectorPackage(G4LogicalVolume *);
+        void ConstructRun4(G4LogicalVolume *);
         void ConstructUpstreamPackage(G4LogicalVolume *);
         void ConstructIntermediatePackage(G4LogicalVolume *);
         void ConstructAHCALPackage(G4LogicalVolume *);
@@ -155,6 +174,16 @@ namespace SimCalModule
         CaloUnitVolume *HcalUnitVolume;
         std::vector<G4Material *> MaterialStore;
         G4Cache<HcalUnitSD *> fHcalUnitSD;
+        G4Cache<MDTSD *> fMDTSD;
+        bool run4Enabled_ = false;
+        bool muonEnabled_ = true;
+        AHCALGeometryConfig ahcalConfig_;
+        MuonSpectrometerConfig muonConfig_;
+        std::unique_ptr<AHCAL> run4AHCAL_;
+        std::unique_ptr<MuonSpectrometer> run4Muon_;
+        MuonFieldModel run4FieldModel_{MuonFieldGeometry{}};
+        G4ThreeVector run4Origin_;
+        G4double run4TiltY_ = 0;
         G4Cache<G4GlobalMagFieldMessenger *> fFieldMessenger;
         
     };

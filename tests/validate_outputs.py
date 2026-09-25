@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Check reproducible Run-4 scan, MDT, and legacy ROOT outputs in the build directory."""
+import json
+import math
+from pathlib import Path
+import ROOT
+
+names = [
+    "run4_default", "run4_large_ahcal", "run4_small_cells",
+    "run4_thick_scint", "run4_60_layers", "run4_mu_plus", "run4_field_off",
+]
+files = {}
+for name in names:
+    root = ROOT.TFile.Open(name + ".root")
+    assert root and not root.IsZombie(), name
+    meta = json.loads(root.Get("Run4GeometryConfig").GetString().Data())
+    tree = root.Get("treeEvt")
+    assert tree.GetEntries() == 1, name
+    tree.GetEntry(0)
+    assert meta["mode"] == "run4" and len(meta["layers"]) == meta["nLayers"]
+    assert math.isclose(meta["muonFront_mm"] - meta["ahcalDownstreamFace_mm"], 250, abs_tol=1e-6)
+    assert len(tree.vecHcalCellID) == len(tree.vecAHCALLayer) == len(tree.vecAHCALCellX) == len(tree.vecAHCALCellY)
+    for layer, x, y in zip(tree.vecAHCALLayer, tree.vecAHCALCellX, tree.vecAHCALCellY):
+        assert 0 <= layer < meta["nLayers"] and 0 <= x < meta["nCellsX"] and 0 <= y < meta["nCellsY"]
+    mdt_names = ["Station", "Plane", "Tube", "TrackID", "ParentID", "PDG", "TubeX", "TubeY", "TubeZ",
+                 "ClosestX", "ClosestY", "ClosestZ", "DriftRadius", "TrueDriftRadius", "HitX", "Time", "Edep"]
+    count = len(tree.vecMDTStation)
+    assert all(len(getattr(tree, "vecMDT" + field)) == count for field in mdt_names), name
+    for radius, time in zip(tree.vecMDTDriftRadius, tree.vecMDTTime):
+        assert 0 <= radius <= 14.6 + 1e-6 and math.isclose(time, radius / 0.025, abs_tol=1e-5)
+    files[name] = (root, meta, tree)
+
+base = files["run4_default"][1]
+assert (base["nCellsX"], base["nCellsY"], base["nLayers"]) == (18, 18, 40)
+assert (files["run4_large_ahcal"][1]["nCellsX"], files["run4_small_cells"][1]["nCellsX"]) == (20, 30)
+assert math.isclose(files["run4_thick_scint"][1]["ahcalDownstreamFace_mm"] - base["ahcalDownstreamFace_mm"], 80, abs_tol=1e-6)
+assert files["run4_60_layers"][1]["nLayers"] == 60
+assert files["run4_60_layers"][1]["absorberThickness_mm"] == 15
+assert math.isclose(files["run4_60_layers"][1]["ahcalDownstreamFace_mm"],
+                    60 * (15 + 3 + 2.5 + 2 * 0.065) + 59 * 4.5, abs_tol=1e-6)
+assert files["run4_60_layers"][1]["muonFront_mm"] > base["muonFront_mm"]
+assert (base["nStations"], base["nTubeLayers"], base["nTubesPerLayer"]) == (4, 3, 34)
+
+def station_means(tree):
+    result = {}
+    for station in range(4):
+        values = [y for tid, st, y in zip(tree.vecMDTTrackID, tree.vecMDTStation, tree.vecMDTClosestY)
+                  if tid == 1 and st == station]
+        assert values, station
+        result[station] = sum(values) / len(values)
+    return result
+
+minus = station_means(files["run4_default"][2])
+plus = station_means(files["run4_mu_plus"][2])
+off = station_means(files["run4_field_off"][2])
+curvature = lambda y: (y[3] - y[2]) - (y[1] - y[0])
+assert curvature(minus) * curvature(plus) < 0, (minus, plus)
+assert abs(curvature(off)) < abs(curvature(minus)) / 2, (off, minus)
+for name, expected_charge in [("run4_default", -1), ("run4_mu_plus", 1)]:
+    reco = ROOT.TFile.Open(name + "_reco.root")
+    tree = reco.Get("treeMDTReco")
+    tree.GetEntry(0)
+    assert list(tree.vecMDTRecoCharge) == [expected_charge], name
+    assert list(tree.vecMDTRecoConverged) == [1], name
+    assert 30 < tree.vecMDTRecoMomentumGeV[0] < 200, name
+    assert tree.vecMDTRecoChi2[0] / tree.vecMDTRecoNDF[0] < 100, name
+
+legacy = ROOT.TFile.Open("legacy_regression.root")
+legacy_meta = json.loads(legacy.Get("Run4GeometryConfig").GetString().Data())
+assert legacy_meta["mode"] == "legacy"
+legacy_tree = legacy.Get("treeEvt")
+assert legacy_tree.GetBranch("vecHcalCellID") and legacy_tree.GetBranch("vecHcalEdepCell")
+
+for name in names + ["legacy_regression"]:
+    log = Path(name + ".log").read_text()
+    assert "GeomVol1002" not in log and "Overlap with" not in log, name
+for name in ["run4_default", "run4_large_ahcal", "run4_small_cells"]:
+    log = Path(name + ".log").read_text()
+    files[name] += (log.count("Checking overlaps for volume"),)
+assert files["run4_default"][3] == files["run4_large_ahcal"][3] == files["run4_small_cells"][3]
+print("Run-4 geometry, MDT, field bending, reconstruction, ROOT, and legacy checks passed")
