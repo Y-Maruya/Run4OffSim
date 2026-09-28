@@ -7,7 +7,7 @@ import ROOT
 
 names = [
     "run4_default", "run4_large_ahcal", "run4_small_cells",
-    "run4_thick_scint", "run4_60_layers", "run4_mu_plus", "run4_field_off", "run4_tilted",
+    "run4_thick_scint", "run4_60_layers", "run4_mu_plus", "run4_field_off", "run4_tilted", "run4_fasercal_v10",
 ]
 files = {}
 for name in names:
@@ -50,6 +50,27 @@ assert math.isclose(tilted_meta["assemblyTiltY_rad"], angle, abs_tol=1e-12)
 for actual, expected in zip(rotation, [math.cos(angle), 0, -math.sin(angle),
                                       0, 1, 0, math.sin(angle), 0, math.cos(angle)]):
     assert math.isclose(actual, expected, abs_tol=1e-12)
+# The script's (45,24) cm shift is the 3DCal front; AHCAL begins downstream.
+reference_meta = files["run4_fasercal_v10"][1]
+reference_angle = math.radians(4.5)
+reference_z = 2900 + 250 + 435 + 250
+reference_front = [450 + reference_z * math.sin(reference_angle),
+                   240, reference_z * math.cos(reference_angle)]
+for actual, expected in zip(reference_meta["assemblyOrigin_mm"], reference_front):
+    assert math.isclose(actual, expected, abs_tol=0.01)
+assert math.isclose(reference_meta["assemblyTiltY_rad"], -reference_angle, abs_tol=1e-12)
+assert math.isclose(reference_meta["ahcalDownstreamFace_mm"],
+                    40 * (19.5 + 3 + 2.5 + 2 * 0.065) + 39 * 4.5, abs_tol=1e-6)
+reference_muon_front_z = reference_z + reference_meta["ahcalDownstreamFace_mm"] + 250
+reference_muon_world = [450 + reference_muon_front_z * math.sin(reference_angle),
+                        240, reference_muon_front_z * math.cos(reference_angle)]
+origin, matrix = reference_meta["assemblyOrigin_mm"], reference_meta["assemblyLocalToWorld"]
+muon_local_z = reference_meta["muonFront_mm"]
+for axis, expected in enumerate(reference_muon_world):
+    actual = origin[axis] + matrix[axis * 3 + 2] * muon_local_z
+    assert math.isclose(actual, expected, abs_tol=0.01)
+assert len(files["run4_fasercal_v10"][2].vecMDTStation) > 0
+
 tilted_tree = files["run4_tilted"][2]
 assert len(tilted_tree.vecMDTStation) > 0
 for x, y, z in zip(tilted_tree.vecMDTTubeX, tilted_tree.vecMDTTubeY, tilted_tree.vecMDTTubeZ):

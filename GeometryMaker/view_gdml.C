@@ -1,11 +1,13 @@
 #include <TCanvas.h>
 #include <TColor.h>
 #include <TError.h>
+#include <TGeoBBox.h>
 #include <TGeoManager.h>
 #include <TGeoMaterial.h>
 #include <TGeoNode.h>
 #include <TGeoVolume.h>
 #include <TObjArray.h>
+#include <TPolyLine3D.h>
 #include <TString.h>
 #include <TSystem.h>
 #include <TVirtualPad.h>
@@ -119,7 +121,7 @@ void ApplyDisplayStyle(TGeoVolume* volume,
 //   transparency        0 = opaque, 100 = invisible
 //   checkOverlaps       Run ROOT geometry overlap checks
 //   treeDepth           Depth printed in the terminal
-void view_gdml(const char* gdmlFile = "geometry.gdml",
+void view_gdml(const char* gdmlFile = "../test.gdml",
                const char* volumeName = "",
                int visLevel = 6,
                int transparency = 0,
@@ -207,6 +209,20 @@ void view_gdml(const char* gdmlFile = "geometry.gdml",
     canvas->cd();
 
     drawVolume->Draw("ogl");
+
+    // Draw the world z axis as a visual guide. The imported ROOT geometry
+    // uses its own length units, so take the extent from the world shape.
+    if (drawVolume == topVolume) {
+        auto* worldBox = dynamic_cast<TGeoBBox*>(topVolume->GetShape());
+        if (worldBox) {
+            auto* zAxis = new TPolyLine3D(2);
+            zAxis->SetPoint(0, 0, 0, 0);
+            zAxis->SetPoint(1, 0, 0, 10000);
+            zAxis->SetLineColor(kRed + 1);
+            zAxis->SetLineWidth(3);
+            zAxis->Draw("same");
+        }
+    }
 
     if (gPad) {
         gPad->Modified();

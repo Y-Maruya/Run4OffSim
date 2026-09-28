@@ -52,6 +52,12 @@ The coordinate convention inside the single Run-4 assembly is +Z downstream, +X 
 
 The MDT baseline contains four stations, each with three staggered planes of 34 tubes, and three 400 mm magnets. The tubes run along +X. Its field is defined by `MuonFieldModel` and used by both Geant4 and GenFit adapters. Their interfaces convert Geant4 mm/tesla to GenFit cm/kGauss explicitly. MDT hits are merged per track/station/plane/tube and use the minimum distance to the wire. A Gaussian radius resolution of 0.080 mm and drift velocity of 0.025 mm/ns are applied after merging.
 
+## FASERCal V10 placement
+
+`configs/run4_fasercal_v10.mac` follows the defaults in [`run_faserps.py` at commit `3f8c614`](https://github.com/rubbiaa/FASER/blob/3f8c614cba8797a7a0a35f363d4e5d4203caf9d1/run_faserps.py#L61). Its 45 cm X shift, 24 cm Y shift, and Z=0 locate the **3DCal front**. In that commit, the downstream RearHCal front is at detector-local Z=3835 mm: 2900 mm of 3DCal, 250 mm gap, 435 mm RearCal, and another 250 mm gap. The optional upstream magnet system is disabled by `#if magnet` in the reference default build. The macro places this project's AHCAL front there after the −4.5° FASER tilt, at world `(750.890632, 240, 3823.177975) mm`.
+
+The macro uses the reference RearHCal dimensions (40 layers, 720 mm square, 40 mm cells, 19.5 mm absorber, 3 mm scintillator, 2.5 mm PCB, 0.065 mm covers, 4.5 mm gap), giving a 1180.7 mm AHCAL length. The 250 mm AHCAL-to-MDT gap then puts the MDT front at the reference downstream position. Its 100 GeV muon starts 100 mm before the rotated AHCAL. Upstream 3DCal and RearCal transport are outside this simulation.
+
 ## Output and reconstruction
 
 Simulation ROOT files contain the existing `treeEvt` branches plus explicit `vecAHCALLayer`, `vecAHCALCellX`, and `vecAHCALCellY`. The Run-4 integer cell ID in `vecHcalCellID` is row-major, one-based: `1 + (layer * nCellsY + iy) * nCellsX + ix`; legacy IDs retain their original encoding. The `vecMDT...` branches contain station/plane/tube, measured drift radius/time, wire center, closest position and along-wire coordinate, deposited energy, and Geant4 truth identifiers/kinematics. `TObjString` named `Run4GeometryConfig` stores the full geometry, placement, and field settings as JSON in each simulation and reconstruction file.
