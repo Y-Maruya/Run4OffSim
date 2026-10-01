@@ -9,6 +9,8 @@
 /script/*/err
 /script/*/log
 /script/*/out
+script/condor_logs/*
+configs/OutputMac/*/*.mac
 /mac
 /*/.venv/*
 # Generated simulation and reconstruction products
@@ -17,3 +19,4 @@
 *.pcm
 
 /run/*_interaction.txt
+*ymaruya.cc
