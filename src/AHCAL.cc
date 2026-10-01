@@ -26,7 +26,8 @@ void AHCAL::Construct(G4LogicalVolume* mother, double frontZ, G4Material* scinti
     for (int i=0; i<config_.nLayers; ++i) {
         const auto layer = config_.layer(i);
         const auto suffix = std::to_string(i);
-        place("AHCALAbsorber"+suffix, layer.absorberThickness, absorber, i);
+        if (i != 0 || config_.layer0Absorber)
+            place("AHCALAbsorber"+suffix, layer.absorberThickness, absorber, i);
         place("AHCALFrontCover"+suffix, layer.coverThickness, cover, i);
         if (layer.active) {
             auto* scint = place("AHCALScintillator"+suffix, layer.scintillatorThickness, scintillator, i);

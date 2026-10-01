@@ -37,6 +37,7 @@ Run-4 mode is enabled in a macro with `/run4/enable true`; without this command,
 | `/run4/ahcal/cellSizeX`, `/run4/ahcal/cellSizeY` | 40 mm each |
 | `/run4/ahcal/scintillatorThickness` | 3 mm |
 | `/run4/ahcal/absorberThickness` | 20 mm |
+| `/run4/ahcal/layer0Absorber` | true |
 | `/run4/ahcal/pcbThickness` | 2.5 mm |
 | `/run4/ahcal/coverThickness` | 0.065 mm |
 | `/run4/ahcal/interLayerGap` | 4.5 mm |
@@ -45,6 +46,8 @@ Run-4 mode is enabled in a macro with `/run4/enable true`; without this command,
 | `/run4/muon/field` | 1.5 tesla |
 | `/run4/assembly/position` | 0 0 0 mm |
 | `/run4/assembly/tiltY` | 0 deg |
+
+Set `/run4/ahcal/layer0Absorber false` before `/run/initialize` to omit the absorber in front of layer 0. The AHCAL length and downstream MDT position decrease by the layer 0 absorber thickness.
 
 The coordinate convention inside the single Run-4 assembly is +Z downstream, +X along the MDT wires, and +Y in the measured bending direction. AHCAL starts at local Z=0. The MDT front is calculated from the AHCAL downstream face plus `gapFromAHCAL`; no second placement adjustment is needed when the calorimeter changes. The assembly position and Y rotation are applied once relative to the world, following the FASER `G4PVPlacement` convention. With `/run4/assembly/tiltY 5 deg`, local +Z points toward negative world X. The world transform is stored as the nine-element row-major `assemblyLocalToWorld` matrix in ROOT metadata and used consistently by the magnetic field and MDT reconstruction. `configs/run4_tilted.mac` demonstrates a 5° tilt and a world translation with an aligned gun beam.
 

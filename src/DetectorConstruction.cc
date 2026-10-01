@@ -341,7 +341,8 @@ namespace SimCalModule
                << " mm cells=" << ahcalConfig_.nCellsX() << "x" << ahcalConfig_.nCellsY()
                << " layer0 absorber/scint=" << firstLayer.absorberThickness/mm << "/"
                << firstLayer.scintillatorThickness/mm << " mm pitch=" << ahcalConfig_.layerPitch(0)/mm
-               << " mm length=" << ahcalLength/mm << " mm localFaces=[0," << ahcalLength/mm << "] mm" << G4endl;
+               << " mm layer0Absorber=" << (ahcalConfig_.layer0Absorber ? "true" : "false")
+               << " length=" << ahcalLength/mm << " mm localFaces=[0," << ahcalLength/mm << "] mm" << G4endl;
         G4cout << "[Run4] assembly world origin=" << run4Origin_/mm
                << " tiltY=" << run4TiltY_/deg << " deg" << G4endl;
         if (run4Muon_) {
@@ -398,6 +399,7 @@ namespace SimCalModule
             << ",\"nCellsX\":" << ahcalConfig_.nCellsX() << ",\"nCellsY\":" << ahcalConfig_.nCellsY()
             << ",\"scintillatorThickness_mm\":" << ahcalConfig_.uniformLayer.scintillatorThickness/mm
             << ",\"absorberThickness_mm\":" << ahcalConfig_.uniformLayer.absorberThickness/mm
+            << ",\"layer0Absorber\":" << (ahcalConfig_.layer0Absorber ? "true" : "false")
             << ",\"pcbThickness_mm\":" << ahcalConfig_.uniformLayer.pcbThickness/mm
             << ",\"coverThickness_mm\":" << ahcalConfig_.uniformLayer.coverThickness/mm
             << ",\"layerGap_mm\":" << ahcalConfig_.uniformLayer.gap/mm

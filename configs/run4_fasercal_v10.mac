@@ -7,6 +7,7 @@
 # AHCAL front = (450,240,0) mm + Ry(+4.5 deg)*(0,0,3835) mm.
 /run4/enable true
 /run4/ahcal/nLayers 40
+/run4/ahcal/layer0Absorber false
 /run4/ahcal/sizeX 720 mm
 /run4/ahcal/sizeY 720 mm
 /run4/ahcal/cellSizeX 40 mm

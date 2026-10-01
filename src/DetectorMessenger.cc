@@ -121,6 +121,15 @@ namespace SimCalModule
         addLength("/run4/ahcal/cellSizeY",a.cellSizeY);
         addLength("/run4/ahcal/scintillatorThickness",a.uniformLayer.scintillatorThickness);
         addLength("/run4/ahcal/absorberThickness",a.uniformLayer.absorberThickness);
+        auto* layer0Absorber = new G4UIcmdWithABool("/run4/ahcal/layer0Absorber",this);
+        layer0Absorber->SetGuidance("Place an absorber before the layer 0 scintillator (true/false)");
+        layer0Absorber->SetParameterName("layer0Absorber", false);
+        layer0Absorber->AvailableForStates(G4State_PreInit,G4State_Idle);
+        run4Commands_.push_back(layer0Absorber);
+        run4Setters_[layer0Absorber] = [this,layer0Absorber,&a](G4String input) {
+            a.layer0Absorber = layer0Absorber->GetNewBoolValue(input);
+            calDetector->NotifyGeometryChanged();
+        };
         addLength("/run4/ahcal/pcbThickness",a.uniformLayer.pcbThickness);
         addLength("/run4/ahcal/coverThickness",a.uniformLayer.coverThickness);
         addLength("/run4/ahcal/interLayerGap",a.uniformLayer.gap);

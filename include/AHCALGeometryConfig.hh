@@ -23,6 +23,7 @@ struct AHCALGeometryConfig {
     double sizeY = 720.0 * mm;
     double cellSizeX = 40.0 * mm;
     double cellSizeY = 40.0 * mm;
+    bool layer0Absorber = true;
     AHCALLayerConfig uniformLayer;
     std::vector<AHCALLayerConfig> layers;
 
@@ -39,7 +40,8 @@ struct AHCALGeometryConfig {
     AHCALLayerConfig layer(int i) const { return layers.empty() ? uniformLayer : layers.at(i); }
     double layerPitch(int i) const {
         const auto l = layer(i);
-        return l.absorberThickness + l.scintillatorThickness + l.pcbThickness + 2*l.coverThickness + l.gap;
+        return ((i == 0 && !layer0Absorber) ? 0.0 : l.absorberThickness)
+            + l.scintillatorThickness + l.pcbThickness + 2*l.coverThickness + l.gap;
     }
     double totalLength() const {
         if (nLayers <= 0 || (!layers.empty() && static_cast<int>(layers.size()) != nLayers))
