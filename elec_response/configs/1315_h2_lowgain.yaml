@@ -1,0 +1,21 @@
+seed: 12345
+mip:
+  energy_mev: 0.4505  # Visible energy for the chosen scintillator thickness.
+sipm:
+  model: S14160-1315PS
+  gain_electrons_per_pixel: 300000
+  response_pe_per_mip: 13  # MIP/SPE, in the unsaturated low-light limit.
+  saturation:
+    model: occupancy  # occupancy | none | empirical
+asic:
+  model: H2GCROC  # H2GCROC | RADIOROC2 | CALOROC1B | custom
+  noise_fc: 21    # Optional input-referred Gaussian noise; not a datasheet preset.
+  threshold_fc: 0  # Optional analysis/readout threshold, not Qmin from a paper.
+simulation:
+  fluctuations: true
+  curve:
+    min_mip: 0.01
+    max_mip: 4000
+    points: 200
+    samples_per_point: 3000
+    spacing: log

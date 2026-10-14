@@ -1,0 +1,32 @@
+# FASER commit 3f8c614cba8797a7a0a35f363d4e5d4203caf9d1, run_faserps.py V10 defaults.
+# Its (45, 24) cm LoS shift and z=0 refer to the 3DCal front, not this AHCAL.
+# The upstream magnet section is off in the default FASER build (#if magnet).
+# RearHCal front is 2900 mm (3DCal) + 250 mm gap + 435 mm (RearCal)
+#                 + 250 mm gap = 3835 mm downstream locally.
+# FASER tiltY=-4.5 deg means local +Z tilts toward world +X.
+# AHCAL front = (450,240,0) mm + Ry(+4.5 deg)*(0,0,3835) mm.
+/run4/enable true
+/run4/ahcal/nLayers 40
+/run4/ahcal/layer0Absorber false
+/run4/ahcal/sizeX 720 mm
+/run4/ahcal/sizeY 720 mm
+/run4/ahcal/cellSizeX 48 mm
+/run4/ahcal/cellSizeY 48 mm
+/run4/ahcal/scintillatorThickness 3 mm
+/run4/ahcal/absorberThickness 19.5 mm
+/run4/ahcal/pcbThickness 2.5 mm
+/run4/ahcal/coverThickness 0.065 mm
+/run4/ahcal/interLayerGap 4.5 mm
+/run4/muon/enable false
+# /run4/muon/gapFromAHCAL 250 mm
+/run4/assembly/tiltY -4.5 deg
+/run4/assembly/position 750.890632116 240 3823.177974867 mm
+# Single muon injected 100 mm before the AHCAL front along the tilted axis.
+/generator/mode gun
+/generator/outputFileName run4_fasercal_v10.root
+/gun/particle mu-
+/gun/energy 100 GeV
+/gun/position 743.044722544 240 3723.486241493 mm
+/gun/direction 0.078459095728 0 0.996917333733
+/run/initialize
+/run/beamOn 1

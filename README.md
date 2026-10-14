@@ -65,6 +65,18 @@ The macro uses the reference RearHCal dimensions (40 layers, 720 mm square, 40 m
 
 Simulation ROOT files contain the existing `treeEvt` branches plus explicit `vecAHCALLayer`, `vecAHCALCellX`, and `vecAHCALCellY`. The Run-4 integer cell ID in `vecHcalCellID` is row-major, one-based: `1 + (layer * nCellsY + iy) * nCellsX + ix`; legacy IDs retain their original encoding. The `vecMDT...` branches contain station/plane/tube, measured drift radius/time, wire center, closest position and along-wire coordinate, deposited energy, and Geant4 truth identifiers/kinematics. `TObjString` named `Run4GeometryConfig` stores the full geometry, placement, and field settings as JSON in each simulation and reconstruction file.
 
+## AHCAL digitization
+
+`DigitizeSim` reads `treeEvt` and converts `vecHcalVisibleEdepCell` (visible MeV) to an AHCAL charge and equivalent energy. The code and YAML examples are in `digitization/` (the CMake target requires `yaml-cpp`). For each cell it samples fired pixels from a Poisson distribution, applies the SiPM saturation function from `ahcal-simulation/script/EnergySumDigi.cxx`, multiplies by `gain_electrons_per_pixel` and the elementary charge to obtain fC, then clips at `dynamic_range.max_charge_fc`. It converts the clipped charge back to an equivalent MeV value using the configured MIP calibration. There is no ADC, charge noise or MIP threshold in this simplified model.
+
+```sh
+./build/DigitizeSim --input sample.sim.root digitization/configs/range_5pc.yaml digitization/configs/range_50pc.yaml
+```
+
+The config basename is the output tag. The example writes `sample.range_5pc.digi.root` and `sample.range_50pc.digi.root` beside the input. The input ROOT filename must contain exactly one `sim`; that substring is replaced by `<tag>.digi`. Configs producing the same output path are rejected. The 5 pC and 50 pC limits and gain of 10⁶ electrons per pixel in the examples are illustrative, not hardware specifications.
+
+Each output contains `treeDigi` with the original cell IDs and visible energies; saturated pixel counts (`vecHcalSiPMPixels`); charge before and after the range limit in fC (`vecHcalChargeBeforeRangeFC`, `vecHcalChargeAfterRangeFC`); equivalent energy before the limit (`vecHcalEnergyBeforeRangeCell`); and final energy (`vecHcalDigiEnergyCell`). `HcalEnergyBeforeRangeSum`, `HcalDigiEnergySum`, and `HcalClippedCellCount` summarize each event. The output copies `Run4GeometryConfig` and stores the exact YAML as `DigitizationConfig`.
+
 `MDTReco` reads the measured MDT radius and tube geometry from `treeEvt`, writes `treeMDTReco` in a separate file, and tests both muon charges with GenFit. It resolves left/right drift ambiguity, forms a magnetic-bend seed, and applies a Kalman fit with convergence and χ²/NDF checks. `TruthMDTTrackBuilder` groups hits by Geant4 `trackID`; this is **truth-assisted pattern recognition**. The fitter itself does not receive truth position or momentum. The result must not be interpreted as realistic tracking efficiency. `MDTRecoMethod` in its ROOT output records this limitation.
 
 `/generator/mode gun` enables Geant4 gun examples without an input file. The default `/generator/mode root` keeps the original ROOT-input generator. `/generator/outputFileName` sets a predictable output filename for either mode. Primary positions and momenta are specified in world coordinates; they are not automatically transformed with the assembly. For a tilted detector, aim the input along the rotated local +Z axis as in `configs/run4_tilted.mac`, or transform the input ROOT vertices and momenta consistently.

@@ -1,0 +1,1982 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+
+  <define/>
+
+  <materials>
+    <isotope N="12" Z="6" name="C120x1a47ce0">
+      <atom unit="g/mole" value="12"/>
+    </isotope>
+    <isotope N="13" Z="6" name="C130x1a47d30">
+      <atom unit="g/mole" value="13.0034"/>
+    </isotope>
+    <element name="C0x1a47d80">
+      <fraction n="0.9893" ref="C120x1a47ce0"/>
+      <fraction n="0.0107" ref="C130x1a47d30"/>
+    </element>
+    <isotope N="1" Z="1" name="H10x1a47900">
+      <atom unit="g/mole" value="1.00782503081372"/>
+    </isotope>
+    <isotope N="2" Z="1" name="H20x1a47bb0">
+      <atom unit="g/mole" value="2.01410199966617"/>
+    </isotope>
+    <element name="H0x1a41d00">
+      <fraction n="0.999885" ref="H10x1a47900"/>
+      <fraction n="0.000115" ref="H20x1a47bb0"/>
+    </element>
+    <isotope N="16" Z="8" name="O160x1a47ee0">
+      <atom unit="g/mole" value="15.9949"/>
+    </isotope>
+    <isotope N="17" Z="8" name="O170x1a47f80">
+      <atom unit="g/mole" value="16.9991"/>
+    </isotope>
+    <isotope N="18" Z="8" name="O180x1a47ff0">
+      <atom unit="g/mole" value="17.9992"/>
+    </isotope>
+    <element name="O0x1a48040">
+      <fraction n="0.99757" ref="O160x1a47ee0"/>
+      <fraction n="0.00038" ref="O170x1a47f80"/>
+      <fraction n="0.00205" ref="O180x1a47ff0"/>
+    </element>
+    <material name="ESR0x1a68a90" state="solid">
+      <T unit="K" value="293.15"/>
+      <MEE unit="eV" value="75.9672951304697"/>
+      <D unit="g/cm3" value="1.38"/>
+      <fraction n="0.625010832340889" ref="C0x1a47d80"/>
+      <fraction n="0.0419607170679432" ref="H0x1a41d00"/>
+      <fraction n="0.333028450591168" ref="O0x1a48040"/>
+    </material>
+    <material name="polystyrene0x1a6c290" state="solid">
+      <T unit="K" value="293.15"/>
+      <MEE unit="eV" value="68.7"/>
+      <D unit="g/cm3" value="1.032"/>
+      <fraction n="0.922577329294378" ref="C0x1a47d80"/>
+      <fraction n="0.0774226707056217" ref="H0x1a41d00"/>
+    </material>
+    <isotope N="28" Z="14" name="Si280x1a54670">
+      <atom unit="g/mole" value="27.9769"/>
+    </isotope>
+    <isotope N="29" Z="14" name="Si290x1a546e0">
+      <atom unit="g/mole" value="28.9765"/>
+    </isotope>
+    <isotope N="30" Z="14" name="Si300x1a54750">
+      <atom unit="g/mole" value="29.9738"/>
+    </isotope>
+    <element name="Si0x1a547a0">
+      <fraction n="0.922296077703922" ref="Si280x1a54670"/>
+      <fraction n="0.0468319531680468" ref="Si290x1a546e0"/>
+      <fraction n="0.0308719691280309" ref="Si300x1a54750"/>
+    </element>
+    <material name="FR40x1a67c30" state="solid">
+      <T unit="K" value="293.15"/>
+      <MEE unit="eV" value="95.1457607237512"/>
+      <D unit="g/cm3" value="1.86"/>
+      <fraction n="0.246805068465926" ref="Si0x1a547a0"/>
+      <fraction n="0.399060562350076" ref="O0x1a48040"/>
+      <fraction n="0.324432844416815" ref="C0x1a47d80"/>
+      <fraction n="0.0297015247671822" ref="H0x1a41d00"/>
+    </material>
+    <isotope N="55" Z="25" name="Mn550x1a53b40">
+      <atom unit="g/mole" value="54.938"/>
+    </isotope>
+    <element name="Mn0x1a53ee0">
+      <fraction n="1" ref="Mn550x1a53b40"/>
+    </element>
+    <isotope N="32" Z="16" name="S320x1a53650">
+      <atom unit="g/mole" value="31.9721"/>
+    </isotope>
+    <isotope N="33" Z="16" name="S330x1a54360">
+      <atom unit="g/mole" value="32.9715"/>
+    </isotope>
+    <isotope N="34" Z="16" name="S340x1a543d0">
+      <atom unit="g/mole" value="33.9679"/>
+    </isotope>
+    <isotope N="36" Z="16" name="S360x1a54420">
+      <atom unit="g/mole" value="35.9671"/>
+    </isotope>
+    <element name="S0x1a54470">
+      <fraction n="0.9493" ref="S320x1a53650"/>
+      <fraction n="0.0076" ref="S330x1a54360"/>
+      <fraction n="0.0429" ref="S340x1a543d0"/>
+      <fraction n="0.0002" ref="S360x1a54420"/>
+    </element>
+    <isotope N="54" Z="26" name="Fe540x1a55440">
+      <atom unit="g/mole" value="53.9396"/>
+    </isotope>
+    <isotope N="56" Z="26" name="Fe560x1a55490">
+      <atom unit="g/mole" value="55.9349"/>
+    </isotope>
+    <isotope N="57" Z="26" name="Fe570x1a55500">
+      <atom unit="g/mole" value="56.9354"/>
+    </isotope>
+    <isotope N="58" Z="26" name="Fe580x1a55580">
+      <atom unit="g/mole" value="57.9333"/>
+    </isotope>
+    <element name="Fe0x1a555d0">
+      <fraction n="0.05845" ref="Fe540x1a55440"/>
+      <fraction n="0.91754" ref="Fe560x1a55490"/>
+      <fraction n="0.02119" ref="Fe570x1a55500"/>
+      <fraction n="0.00282" ref="Fe580x1a55580"/>
+    </element>
+    <material name="Steel0x1a655f0" state="solid">
+      <T unit="K" value="293.15"/>
+      <MEE unit="eV" value="284.347157042054"/>
+      <D unit="g/cm3" value="7.85"/>
+      <fraction n="0.0022" ref="C0x1a47d80"/>
+      <fraction n="0.014" ref="Mn0x1a53ee0"/>
+      <fraction n="0.0035" ref="Si0x1a547a0"/>
+      <fraction n="0.0005" ref="S0x1a54470"/>
+      <fraction n="0.9798" ref="Fe0x1a555d0"/>
+    </material>
+    <isotope N="14" Z="7" name="N140x1a5bb10">
+      <atom unit="g/mole" value="14.0031"/>
+    </isotope>
+    <isotope N="15" Z="7" name="N150x1a5d760">
+      <atom unit="g/mole" value="15.0001"/>
+    </isotope>
+    <element name="N0x1a5d7b0">
+      <fraction n="0.99632" ref="N140x1a5bb10"/>
+      <fraction n="0.00368" ref="N150x1a5d760"/>
+    </element>
+    <isotope N="36" Z="18" name="Ar360x1a5d980">
+      <atom unit="g/mole" value="35.9675"/>
+    </isotope>
+    <isotope N="38" Z="18" name="Ar380x1a5d9d0">
+      <atom unit="g/mole" value="37.9627"/>
+    </isotope>
+    <isotope N="40" Z="18" name="Ar400x1a5da20">
+      <atom unit="g/mole" value="39.9624"/>
+    </isotope>
+    <element name="Ar0x1a5daa0">
+      <fraction n="0.003365" ref="Ar360x1a5d980"/>
+      <fraction n="0.000632" ref="Ar380x1a5d9d0"/>
+      <fraction n="0.996003" ref="Ar400x1a5da20"/>
+    </element>
+    <material name="G4_AIR0x1a5d620" state="gas">
+      <T unit="K" value="293.15"/>
+      <MEE unit="eV" value="85.7"/>
+      <D unit="g/cm3" value="0.00120479"/>
+      <fraction n="0.000124000124000124" ref="C0x1a47d80"/>
+      <fraction n="0.755267755267755" ref="N0x1a5d7b0"/>
+      <fraction n="0.231781231781232" ref="O0x1a48040"/>
+      <fraction n="0.0128270128270128" ref="Ar0x1a5daa0"/>
+    </material>
+  </materials>
+
+  <solids>
+    <box lunit="mm" name="AHCALFrontCover0Solid0x377c180" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator0Solid0x377c590" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover0Solid0x377ca00" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB0Solid0x377ce70" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber1Solid0x377d1a0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover1Solid0x377d620" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator1Solid0x377da70" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover1Solid0x377df20" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB1Solid0x377e340" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber2Solid0x377e690" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover2Solid0x377eb10" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator2Solid0x377ef90" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover2Solid0x377f440" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB2Solid0x377f870" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber3Solid0x377fbc0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover3Solid0x3780040" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator3Solid0x37804c0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover3Solid0x3780970" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB3Solid0x3780d90" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber4Solid0x37810e0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover4Solid0x3781560" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator4Solid0x37819e0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover4Solid0x3781e90" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB4Solid0x3782280" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber5Solid0x37825d0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover5Solid0x3782a50" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator5Solid0x3782ed0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover5Solid0x3783380" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB5Solid0x37837a0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber6Solid0x3783af0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover6Solid0x3783f70" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator6Solid0x37843f0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover6Solid0x37848a0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB6Solid0x3784cc0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber7Solid0x3785010" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover7Solid0x3785490" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator7Solid0x3785910" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover7Solid0x3785dc0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB7Solid0x37861e0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber8Solid0x3786530" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover8Solid0x37869b0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator8Solid0x3786e30" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover8Solid0x37872e0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB8Solid0x3787700" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber9Solid0x3787a50" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover9Solid0x3787ed0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator9Solid0x3788350" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover9Solid0x3788800" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB9Solid0x3788c20" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber10Solid0x3788f70" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover10Solid0x37893f0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator10Solid0x3789870" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover10Solid0x3789d40" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB10Solid0x378a190" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber11Solid0x378a4e0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover11Solid0x378a930" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator11Solid0x378adb0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover11Solid0x378b280" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB11Solid0x378b6d0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber12Solid0x378ba20" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover12Solid0x378be70" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator12Solid0x378c2f0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover12Solid0x378c7c0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB12Solid0x378cc10" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber13Solid0x378cf60" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover13Solid0x378d7c0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator13Solid0x378dc40" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover13Solid0x378e110" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB13Solid0x378e560" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber14Solid0x378e8b0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover14Solid0x378ed00" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator14Solid0x378f180" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover14Solid0x378f650" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB14Solid0x378faa0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber15Solid0x378fdf0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover15Solid0x3790240" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator15Solid0x37906c0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover15Solid0x3790b90" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB15Solid0x3790fe0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber16Solid0x3791330" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover16Solid0x3791780" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator16Solid0x3791c00" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover16Solid0x37920d0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB16Solid0x3792520" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber17Solid0x3792870" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover17Solid0x3792cc0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator17Solid0x3793140" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover17Solid0x3793610" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB17Solid0x3793a60" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber18Solid0x3793db0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover18Solid0x3794200" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator18Solid0x3794680" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover18Solid0x3794b50" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB18Solid0x3794fa0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber19Solid0x37952f0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover19Solid0x3795740" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator19Solid0x3795bc0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover19Solid0x3796090" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB19Solid0x37964e0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber20Solid0x3797b20" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover20Solid0x3797f70" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator20Solid0x37983f0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover20Solid0x37988c0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB20Solid0x3798d10" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber21Solid0x3799060" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover21Solid0x37994b0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator21Solid0x3799930" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover21Solid0x3799e00" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB21Solid0x379a250" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber22Solid0x379a5a0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover22Solid0x379a9f0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator22Solid0x379ae70" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover22Solid0x379b340" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB22Solid0x379b790" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber23Solid0x379bae0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover23Solid0x379bf30" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator23Solid0x379c3b0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover23Solid0x379c880" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB23Solid0x379ccd0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber24Solid0x379d020" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover24Solid0x379d470" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator24Solid0x379d8f0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover24Solid0x379ddc0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB24Solid0x379e210" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber25Solid0x379e560" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover25Solid0x379e9b0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator25Solid0x379ee30" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover25Solid0x379f300" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB25Solid0x379f750" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber26Solid0x37a02b0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover26Solid0x37a0700" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator26Solid0x37a0b80" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover26Solid0x37a1050" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB26Solid0x37a14a0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber27Solid0x37a17f0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover27Solid0x37a1c40" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator27Solid0x37a20c0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover27Solid0x37a2590" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB27Solid0x37a29e0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber28Solid0x37a2d30" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover28Solid0x37a3180" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator28Solid0x37a3600" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover28Solid0x37a3ad0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB28Solid0x37a3f20" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber29Solid0x37a4270" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover29Solid0x37a46c0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator29Solid0x37a4b40" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover29Solid0x37a5010" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB29Solid0x37a5460" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber30Solid0x37a57b0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover30Solid0x37a5c00" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator30Solid0x37a6080" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover30Solid0x37a6550" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB30Solid0x37a69a0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber31Solid0x37a6cf0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover31Solid0x37a7140" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator31Solid0x37a75c0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover31Solid0x37a7a90" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB31Solid0x37a7ee0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber32Solid0x37a8230" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover32Solid0x37a8680" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator32Solid0x37a8b00" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover32Solid0x37a8fd0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB32Solid0x37a9420" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber33Solid0x37a9770" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover33Solid0x37a9bc0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator33Solid0x37aa040" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover33Solid0x37aa510" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB33Solid0x37aa960" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber34Solid0x37aacb0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover34Solid0x37ab100" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator34Solid0x37ab580" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover34Solid0x37aba50" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB34Solid0x37abea0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber35Solid0x37ac1f0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover35Solid0x37ac640" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator35Solid0x37acac0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover35Solid0x37acf90" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB35Solid0x37ad3e0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber36Solid0x37ad730" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover36Solid0x37adb80" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator36Solid0x37ae000" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover36Solid0x37ae4d0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB36Solid0x37ae920" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber37Solid0x37aec70" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover37Solid0x37af0c0" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator37Solid0x37af540" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover37Solid0x37afa10" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB37Solid0x37afe60" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber38Solid0x37b01b0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover38Solid0x37b0600" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator38Solid0x37b0a80" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover38Solid0x37b0f50" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB38Solid0x37b13a0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="AHCALAbsorber39Solid0x37b16f0" x="720" y="720" z="19.5"/>
+    <box lunit="mm" name="AHCALFrontCover39Solid0x37b1b40" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALScintillator39Solid0x37b1fc0" x="720" y="720" z="3"/>
+    <box lunit="mm" name="AHCALBackCover39Solid0x37b2490" x="720" y="720" z="0.065"/>
+    <box lunit="mm" name="AHCALPCB39Solid0x37b28e0" x="720" y="720" z="2.5"/>
+    <box lunit="mm" name="Run4AssemblySolid0x377bf00" x="920" y="920" z="2522.4"/>
+    <box lunit="mm" name="World_Solid0x3765af0" x="10000" y="10000" z="26000"/>
+  </solids>
+
+  <structure>
+    <volume name="AHCALFrontCover0LV0x377c300">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover0Solid0x377c180"/>
+    </volume>
+    <volume name="AHCALScintillator0LV0x377c710">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator0Solid0x377c590"/>
+    </volume>
+    <volume name="AHCALBackCover0LV0x377cb80">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover0Solid0x377ca00"/>
+    </volume>
+    <volume name="AHCALPCB0LV0x377cf50">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB0Solid0x377ce70"/>
+    </volume>
+    <volume name="AHCALAbsorber1LV0x377d330">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber1Solid0x377d1a0"/>
+    </volume>
+    <volume name="AHCALFrontCover1LV0x377d780">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover1Solid0x377d620"/>
+    </volume>
+    <volume name="AHCALScintillator1LV0x377dbd0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator1Solid0x377da70"/>
+    </volume>
+    <volume name="AHCALBackCover1LV0x377e080">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover1Solid0x377df20"/>
+    </volume>
+    <volume name="AHCALPCB1LV0x377e440">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB1Solid0x377e340"/>
+    </volume>
+    <volume name="AHCALAbsorber2LV0x377e820">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber2Solid0x377e690"/>
+    </volume>
+    <volume name="AHCALFrontCover2LV0x377eca0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover2Solid0x377eb10"/>
+    </volume>
+    <volume name="AHCALScintillator2LV0x377f0f0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator2Solid0x377ef90"/>
+    </volume>
+    <volume name="AHCALBackCover2LV0x377f580">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover2Solid0x377f440"/>
+    </volume>
+    <volume name="AHCALPCB2LV0x377f970">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB2Solid0x377f870"/>
+    </volume>
+    <volume name="AHCALAbsorber3LV0x377fd50">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber3Solid0x377fbc0"/>
+    </volume>
+    <volume name="AHCALFrontCover3LV0x37801d0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover3Solid0x3780040"/>
+    </volume>
+    <volume name="AHCALScintillator3LV0x3780620">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator3Solid0x37804c0"/>
+    </volume>
+    <volume name="AHCALBackCover3LV0x3780ad0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover3Solid0x3780970"/>
+    </volume>
+    <volume name="AHCALPCB3LV0x3780e90">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB3Solid0x3780d90"/>
+    </volume>
+    <volume name="AHCALAbsorber4LV0x3781270">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber4Solid0x37810e0"/>
+    </volume>
+    <volume name="AHCALFrontCover4LV0x37816f0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover4Solid0x3781560"/>
+    </volume>
+    <volume name="AHCALScintillator4LV0x3781b40">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator4Solid0x37819e0"/>
+    </volume>
+    <volume name="AHCALBackCover4LV0x3781ff0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover4Solid0x3781e90"/>
+    </volume>
+    <volume name="AHCALPCB4LV0x3782380">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB4Solid0x3782280"/>
+    </volume>
+    <volume name="AHCALAbsorber5LV0x3782760">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber5Solid0x37825d0"/>
+    </volume>
+    <volume name="AHCALFrontCover5LV0x3782be0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover5Solid0x3782a50"/>
+    </volume>
+    <volume name="AHCALScintillator5LV0x3783030">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator5Solid0x3782ed0"/>
+    </volume>
+    <volume name="AHCALBackCover5LV0x37834e0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover5Solid0x3783380"/>
+    </volume>
+    <volume name="AHCALPCB5LV0x37838a0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB5Solid0x37837a0"/>
+    </volume>
+    <volume name="AHCALAbsorber6LV0x3783c80">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber6Solid0x3783af0"/>
+    </volume>
+    <volume name="AHCALFrontCover6LV0x3784100">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover6Solid0x3783f70"/>
+    </volume>
+    <volume name="AHCALScintillator6LV0x3784550">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator6Solid0x37843f0"/>
+    </volume>
+    <volume name="AHCALBackCover6LV0x3784a00">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover6Solid0x37848a0"/>
+    </volume>
+    <volume name="AHCALPCB6LV0x3784dc0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB6Solid0x3784cc0"/>
+    </volume>
+    <volume name="AHCALAbsorber7LV0x37851a0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber7Solid0x3785010"/>
+    </volume>
+    <volume name="AHCALFrontCover7LV0x3785620">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover7Solid0x3785490"/>
+    </volume>
+    <volume name="AHCALScintillator7LV0x3785a70">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator7Solid0x3785910"/>
+    </volume>
+    <volume name="AHCALBackCover7LV0x3785f20">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover7Solid0x3785dc0"/>
+    </volume>
+    <volume name="AHCALPCB7LV0x37862e0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB7Solid0x37861e0"/>
+    </volume>
+    <volume name="AHCALAbsorber8LV0x37866c0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber8Solid0x3786530"/>
+    </volume>
+    <volume name="AHCALFrontCover8LV0x3786b40">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover8Solid0x37869b0"/>
+    </volume>
+    <volume name="AHCALScintillator8LV0x3786f90">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator8Solid0x3786e30"/>
+    </volume>
+    <volume name="AHCALBackCover8LV0x3787440">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover8Solid0x37872e0"/>
+    </volume>
+    <volume name="AHCALPCB8LV0x3787800">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB8Solid0x3787700"/>
+    </volume>
+    <volume name="AHCALAbsorber9LV0x3787be0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber9Solid0x3787a50"/>
+    </volume>
+    <volume name="AHCALFrontCover9LV0x3788060">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover9Solid0x3787ed0"/>
+    </volume>
+    <volume name="AHCALScintillator9LV0x37884b0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator9Solid0x3788350"/>
+    </volume>
+    <volume name="AHCALBackCover9LV0x3788960">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover9Solid0x3788800"/>
+    </volume>
+    <volume name="AHCALPCB9LV0x3788d20">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB9Solid0x3788c20"/>
+    </volume>
+    <volume name="AHCALAbsorber10LV0x3789100">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber10Solid0x3788f70"/>
+    </volume>
+    <volume name="AHCALFrontCover10LV0x3789580">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover10Solid0x37893f0"/>
+    </volume>
+    <volume name="AHCALScintillator10LV0x3789a00">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator10Solid0x3789870"/>
+    </volume>
+    <volume name="AHCALBackCover10LV0x3789ea0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover10Solid0x3789d40"/>
+    </volume>
+    <volume name="AHCALPCB10LV0x378a290">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB10Solid0x378a190"/>
+    </volume>
+    <volume name="AHCALAbsorber11LV0x378a640">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber11Solid0x378a4e0"/>
+    </volume>
+    <volume name="AHCALFrontCover11LV0x378aac0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover11Solid0x378a930"/>
+    </volume>
+    <volume name="AHCALScintillator11LV0x378af40">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator11Solid0x378adb0"/>
+    </volume>
+    <volume name="AHCALBackCover11LV0x378b3e0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover11Solid0x378b280"/>
+    </volume>
+    <volume name="AHCALPCB11LV0x378b7d0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB11Solid0x378b6d0"/>
+    </volume>
+    <volume name="AHCALAbsorber12LV0x378bb80">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber12Solid0x378ba20"/>
+    </volume>
+    <volume name="AHCALFrontCover12LV0x378c000">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover12Solid0x378be70"/>
+    </volume>
+    <volume name="AHCALScintillator12LV0x378c480">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator12Solid0x378c2f0"/>
+    </volume>
+    <volume name="AHCALBackCover12LV0x378c920">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover12Solid0x378c7c0"/>
+    </volume>
+    <volume name="AHCALPCB12LV0x378cd10">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB12Solid0x378cc10"/>
+    </volume>
+    <volume name="AHCALAbsorber13LV0x378d0c0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber13Solid0x378cf60"/>
+    </volume>
+    <volume name="AHCALFrontCover13LV0x378d950">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover13Solid0x378d7c0"/>
+    </volume>
+    <volume name="AHCALScintillator13LV0x378ddd0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator13Solid0x378dc40"/>
+    </volume>
+    <volume name="AHCALBackCover13LV0x378e270">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover13Solid0x378e110"/>
+    </volume>
+    <volume name="AHCALPCB13LV0x378e660">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB13Solid0x378e560"/>
+    </volume>
+    <volume name="AHCALAbsorber14LV0x378ea10">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber14Solid0x378e8b0"/>
+    </volume>
+    <volume name="AHCALFrontCover14LV0x378ee90">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover14Solid0x378ed00"/>
+    </volume>
+    <volume name="AHCALScintillator14LV0x378f310">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator14Solid0x378f180"/>
+    </volume>
+    <volume name="AHCALBackCover14LV0x378f7b0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover14Solid0x378f650"/>
+    </volume>
+    <volume name="AHCALPCB14LV0x378fba0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB14Solid0x378faa0"/>
+    </volume>
+    <volume name="AHCALAbsorber15LV0x378ff50">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber15Solid0x378fdf0"/>
+    </volume>
+    <volume name="AHCALFrontCover15LV0x37903d0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover15Solid0x3790240"/>
+    </volume>
+    <volume name="AHCALScintillator15LV0x3790850">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator15Solid0x37906c0"/>
+    </volume>
+    <volume name="AHCALBackCover15LV0x3790cf0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover15Solid0x3790b90"/>
+    </volume>
+    <volume name="AHCALPCB15LV0x37910e0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB15Solid0x3790fe0"/>
+    </volume>
+    <volume name="AHCALAbsorber16LV0x3791490">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber16Solid0x3791330"/>
+    </volume>
+    <volume name="AHCALFrontCover16LV0x3791910">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover16Solid0x3791780"/>
+    </volume>
+    <volume name="AHCALScintillator16LV0x3791d90">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator16Solid0x3791c00"/>
+    </volume>
+    <volume name="AHCALBackCover16LV0x3792230">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover16Solid0x37920d0"/>
+    </volume>
+    <volume name="AHCALPCB16LV0x3792620">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB16Solid0x3792520"/>
+    </volume>
+    <volume name="AHCALAbsorber17LV0x37929d0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber17Solid0x3792870"/>
+    </volume>
+    <volume name="AHCALFrontCover17LV0x3792e50">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover17Solid0x3792cc0"/>
+    </volume>
+    <volume name="AHCALScintillator17LV0x37932d0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator17Solid0x3793140"/>
+    </volume>
+    <volume name="AHCALBackCover17LV0x3793770">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover17Solid0x3793610"/>
+    </volume>
+    <volume name="AHCALPCB17LV0x3793b60">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB17Solid0x3793a60"/>
+    </volume>
+    <volume name="AHCALAbsorber18LV0x3793f10">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber18Solid0x3793db0"/>
+    </volume>
+    <volume name="AHCALFrontCover18LV0x3794390">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover18Solid0x3794200"/>
+    </volume>
+    <volume name="AHCALScintillator18LV0x3794810">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator18Solid0x3794680"/>
+    </volume>
+    <volume name="AHCALBackCover18LV0x3794cb0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover18Solid0x3794b50"/>
+    </volume>
+    <volume name="AHCALPCB18LV0x37950a0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB18Solid0x3794fa0"/>
+    </volume>
+    <volume name="AHCALAbsorber19LV0x3795450">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber19Solid0x37952f0"/>
+    </volume>
+    <volume name="AHCALFrontCover19LV0x37958d0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover19Solid0x3795740"/>
+    </volume>
+    <volume name="AHCALScintillator19LV0x3795d50">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator19Solid0x3795bc0"/>
+    </volume>
+    <volume name="AHCALBackCover19LV0x37961f0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover19Solid0x3796090"/>
+    </volume>
+    <volume name="AHCALPCB19LV0x3796c30">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB19Solid0x37964e0"/>
+    </volume>
+    <volume name="AHCALAbsorber20LV0x3797c80">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber20Solid0x3797b20"/>
+    </volume>
+    <volume name="AHCALFrontCover20LV0x3798100">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover20Solid0x3797f70"/>
+    </volume>
+    <volume name="AHCALScintillator20LV0x3798580">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator20Solid0x37983f0"/>
+    </volume>
+    <volume name="AHCALBackCover20LV0x3798a20">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover20Solid0x37988c0"/>
+    </volume>
+    <volume name="AHCALPCB20LV0x3798e10">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB20Solid0x3798d10"/>
+    </volume>
+    <volume name="AHCALAbsorber21LV0x37991c0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber21Solid0x3799060"/>
+    </volume>
+    <volume name="AHCALFrontCover21LV0x3799640">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover21Solid0x37994b0"/>
+    </volume>
+    <volume name="AHCALScintillator21LV0x3799ac0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator21Solid0x3799930"/>
+    </volume>
+    <volume name="AHCALBackCover21LV0x3799f60">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover21Solid0x3799e00"/>
+    </volume>
+    <volume name="AHCALPCB21LV0x379a350">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB21Solid0x379a250"/>
+    </volume>
+    <volume name="AHCALAbsorber22LV0x379a700">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber22Solid0x379a5a0"/>
+    </volume>
+    <volume name="AHCALFrontCover22LV0x379ab80">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover22Solid0x379a9f0"/>
+    </volume>
+    <volume name="AHCALScintillator22LV0x379b000">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator22Solid0x379ae70"/>
+    </volume>
+    <volume name="AHCALBackCover22LV0x379b4a0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover22Solid0x379b340"/>
+    </volume>
+    <volume name="AHCALPCB22LV0x379b890">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB22Solid0x379b790"/>
+    </volume>
+    <volume name="AHCALAbsorber23LV0x379bc40">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber23Solid0x379bae0"/>
+    </volume>
+    <volume name="AHCALFrontCover23LV0x379c0c0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover23Solid0x379bf30"/>
+    </volume>
+    <volume name="AHCALScintillator23LV0x379c540">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator23Solid0x379c3b0"/>
+    </volume>
+    <volume name="AHCALBackCover23LV0x379c9e0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover23Solid0x379c880"/>
+    </volume>
+    <volume name="AHCALPCB23LV0x379cdd0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB23Solid0x379ccd0"/>
+    </volume>
+    <volume name="AHCALAbsorber24LV0x379d180">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber24Solid0x379d020"/>
+    </volume>
+    <volume name="AHCALFrontCover24LV0x379d600">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover24Solid0x379d470"/>
+    </volume>
+    <volume name="AHCALScintillator24LV0x379da80">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator24Solid0x379d8f0"/>
+    </volume>
+    <volume name="AHCALBackCover24LV0x379df20">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover24Solid0x379ddc0"/>
+    </volume>
+    <volume name="AHCALPCB24LV0x379e310">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB24Solid0x379e210"/>
+    </volume>
+    <volume name="AHCALAbsorber25LV0x379e6c0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber25Solid0x379e560"/>
+    </volume>
+    <volume name="AHCALFrontCover25LV0x379eb40">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover25Solid0x379e9b0"/>
+    </volume>
+    <volume name="AHCALScintillator25LV0x379efc0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator25Solid0x379ee30"/>
+    </volume>
+    <volume name="AHCALBackCover25LV0x379f460">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover25Solid0x379f300"/>
+    </volume>
+    <volume name="AHCALPCB25LV0x379f850">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB25Solid0x379f750"/>
+    </volume>
+    <volume name="AHCALAbsorber26LV0x37a0410">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber26Solid0x37a02b0"/>
+    </volume>
+    <volume name="AHCALFrontCover26LV0x37a0890">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover26Solid0x37a0700"/>
+    </volume>
+    <volume name="AHCALScintillator26LV0x37a0d10">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator26Solid0x37a0b80"/>
+    </volume>
+    <volume name="AHCALBackCover26LV0x37a11b0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover26Solid0x37a1050"/>
+    </volume>
+    <volume name="AHCALPCB26LV0x37a15a0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB26Solid0x37a14a0"/>
+    </volume>
+    <volume name="AHCALAbsorber27LV0x37a1950">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber27Solid0x37a17f0"/>
+    </volume>
+    <volume name="AHCALFrontCover27LV0x37a1dd0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover27Solid0x37a1c40"/>
+    </volume>
+    <volume name="AHCALScintillator27LV0x37a2250">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator27Solid0x37a20c0"/>
+    </volume>
+    <volume name="AHCALBackCover27LV0x37a26f0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover27Solid0x37a2590"/>
+    </volume>
+    <volume name="AHCALPCB27LV0x37a2ae0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB27Solid0x37a29e0"/>
+    </volume>
+    <volume name="AHCALAbsorber28LV0x37a2e90">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber28Solid0x37a2d30"/>
+    </volume>
+    <volume name="AHCALFrontCover28LV0x37a3310">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover28Solid0x37a3180"/>
+    </volume>
+    <volume name="AHCALScintillator28LV0x37a3790">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator28Solid0x37a3600"/>
+    </volume>
+    <volume name="AHCALBackCover28LV0x37a3c30">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover28Solid0x37a3ad0"/>
+    </volume>
+    <volume name="AHCALPCB28LV0x37a4020">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB28Solid0x37a3f20"/>
+    </volume>
+    <volume name="AHCALAbsorber29LV0x37a43d0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber29Solid0x37a4270"/>
+    </volume>
+    <volume name="AHCALFrontCover29LV0x37a4850">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover29Solid0x37a46c0"/>
+    </volume>
+    <volume name="AHCALScintillator29LV0x37a4cd0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator29Solid0x37a4b40"/>
+    </volume>
+    <volume name="AHCALBackCover29LV0x37a5170">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover29Solid0x37a5010"/>
+    </volume>
+    <volume name="AHCALPCB29LV0x37a5560">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB29Solid0x37a5460"/>
+    </volume>
+    <volume name="AHCALAbsorber30LV0x37a5910">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber30Solid0x37a57b0"/>
+    </volume>
+    <volume name="AHCALFrontCover30LV0x37a5d90">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover30Solid0x37a5c00"/>
+    </volume>
+    <volume name="AHCALScintillator30LV0x37a6210">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator30Solid0x37a6080"/>
+    </volume>
+    <volume name="AHCALBackCover30LV0x37a66b0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover30Solid0x37a6550"/>
+    </volume>
+    <volume name="AHCALPCB30LV0x37a6aa0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB30Solid0x37a69a0"/>
+    </volume>
+    <volume name="AHCALAbsorber31LV0x37a6e50">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber31Solid0x37a6cf0"/>
+    </volume>
+    <volume name="AHCALFrontCover31LV0x37a72d0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover31Solid0x37a7140"/>
+    </volume>
+    <volume name="AHCALScintillator31LV0x37a7750">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator31Solid0x37a75c0"/>
+    </volume>
+    <volume name="AHCALBackCover31LV0x37a7bf0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover31Solid0x37a7a90"/>
+    </volume>
+    <volume name="AHCALPCB31LV0x37a7fe0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB31Solid0x37a7ee0"/>
+    </volume>
+    <volume name="AHCALAbsorber32LV0x37a8390">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber32Solid0x37a8230"/>
+    </volume>
+    <volume name="AHCALFrontCover32LV0x37a8810">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover32Solid0x37a8680"/>
+    </volume>
+    <volume name="AHCALScintillator32LV0x37a8c90">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator32Solid0x37a8b00"/>
+    </volume>
+    <volume name="AHCALBackCover32LV0x37a9130">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover32Solid0x37a8fd0"/>
+    </volume>
+    <volume name="AHCALPCB32LV0x37a9520">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB32Solid0x37a9420"/>
+    </volume>
+    <volume name="AHCALAbsorber33LV0x37a98d0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber33Solid0x37a9770"/>
+    </volume>
+    <volume name="AHCALFrontCover33LV0x37a9d50">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover33Solid0x37a9bc0"/>
+    </volume>
+    <volume name="AHCALScintillator33LV0x37aa1d0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator33Solid0x37aa040"/>
+    </volume>
+    <volume name="AHCALBackCover33LV0x37aa670">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover33Solid0x37aa510"/>
+    </volume>
+    <volume name="AHCALPCB33LV0x37aaa60">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB33Solid0x37aa960"/>
+    </volume>
+    <volume name="AHCALAbsorber34LV0x37aae10">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber34Solid0x37aacb0"/>
+    </volume>
+    <volume name="AHCALFrontCover34LV0x37ab290">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover34Solid0x37ab100"/>
+    </volume>
+    <volume name="AHCALScintillator34LV0x37ab710">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator34Solid0x37ab580"/>
+    </volume>
+    <volume name="AHCALBackCover34LV0x37abbb0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover34Solid0x37aba50"/>
+    </volume>
+    <volume name="AHCALPCB34LV0x37abfa0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB34Solid0x37abea0"/>
+    </volume>
+    <volume name="AHCALAbsorber35LV0x37ac350">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber35Solid0x37ac1f0"/>
+    </volume>
+    <volume name="AHCALFrontCover35LV0x37ac7d0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover35Solid0x37ac640"/>
+    </volume>
+    <volume name="AHCALScintillator35LV0x37acc50">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator35Solid0x37acac0"/>
+    </volume>
+    <volume name="AHCALBackCover35LV0x37ad0f0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover35Solid0x37acf90"/>
+    </volume>
+    <volume name="AHCALPCB35LV0x37ad4e0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB35Solid0x37ad3e0"/>
+    </volume>
+    <volume name="AHCALAbsorber36LV0x37ad890">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber36Solid0x37ad730"/>
+    </volume>
+    <volume name="AHCALFrontCover36LV0x37add10">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover36Solid0x37adb80"/>
+    </volume>
+    <volume name="AHCALScintillator36LV0x37ae190">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator36Solid0x37ae000"/>
+    </volume>
+    <volume name="AHCALBackCover36LV0x37ae630">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover36Solid0x37ae4d0"/>
+    </volume>
+    <volume name="AHCALPCB36LV0x37aea20">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB36Solid0x37ae920"/>
+    </volume>
+    <volume name="AHCALAbsorber37LV0x37aedd0">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber37Solid0x37aec70"/>
+    </volume>
+    <volume name="AHCALFrontCover37LV0x37af250">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover37Solid0x37af0c0"/>
+    </volume>
+    <volume name="AHCALScintillator37LV0x37af6d0">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator37Solid0x37af540"/>
+    </volume>
+    <volume name="AHCALBackCover37LV0x37afb70">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover37Solid0x37afa10"/>
+    </volume>
+    <volume name="AHCALPCB37LV0x37aff60">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB37Solid0x37afe60"/>
+    </volume>
+    <volume name="AHCALAbsorber38LV0x37b0310">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber38Solid0x37b01b0"/>
+    </volume>
+    <volume name="AHCALFrontCover38LV0x37b0790">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover38Solid0x37b0600"/>
+    </volume>
+    <volume name="AHCALScintillator38LV0x37b0c10">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator38Solid0x37b0a80"/>
+    </volume>
+    <volume name="AHCALBackCover38LV0x37b10b0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover38Solid0x37b0f50"/>
+    </volume>
+    <volume name="AHCALPCB38LV0x37b14a0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB38Solid0x37b13a0"/>
+    </volume>
+    <volume name="AHCALAbsorber39LV0x37b1850">
+      <materialref ref="Steel0x1a655f0"/>
+      <solidref ref="AHCALAbsorber39Solid0x37b16f0"/>
+    </volume>
+    <volume name="AHCALFrontCover39LV0x37b1cd0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALFrontCover39Solid0x37b1b40"/>
+    </volume>
+    <volume name="AHCALScintillator39LV0x37b2150">
+      <materialref ref="polystyrene0x1a6c290"/>
+      <solidref ref="AHCALScintillator39Solid0x37b1fc0"/>
+    </volume>
+    <volume name="AHCALBackCover39LV0x37b25f0">
+      <materialref ref="ESR0x1a68a90"/>
+      <solidref ref="AHCALBackCover39Solid0x37b2490"/>
+    </volume>
+    <volume name="AHCALPCB39LV0x37965e0">
+      <materialref ref="FR40x1a67c30"/>
+      <solidref ref="AHCALPCB39Solid0x37b28e0"/>
+    </volume>
+    <volume name="Run4AssemblyLV0x377be50">
+      <materialref ref="G4_AIR0x1a5d620"/>
+      <solidref ref="Run4AssemblySolid0x377bf00"/>
+      <physvol name="AHCALFrontCover0PV0x377c470">
+        <volumeref ref="AHCALFrontCover0LV0x377c300"/>
+        <position name="AHCALFrontCover0PV0x377c470_pos" unit="mm" x="0" y="0" z="0.0325"/>
+      </physvol>
+      <physvol name="AHCALScintillator0PV0x377c880">
+        <volumeref ref="AHCALScintillator0LV0x377c710"/>
+        <position name="AHCALScintillator0PV0x377c880_pos" unit="mm" x="0" y="0" z="1.565"/>
+      </physvol>
+      <physvol name="AHCALBackCover0PV0x377ccf0">
+        <volumeref ref="AHCALBackCover0LV0x377cb80"/>
+        <position name="AHCALBackCover0PV0x377ccf0_pos" unit="mm" x="0" y="0" z="3.0975"/>
+      </physvol>
+      <physvol name="AHCALPCB0PV0x377d0c0">
+        <volumeref ref="AHCALPCB0LV0x377cf50"/>
+        <position name="AHCALPCB0PV0x377d0c0_pos" unit="mm" x="0" y="0" z="4.38"/>
+      </physvol>
+      <physvol copynumber="1" name="AHCALAbsorber1PV0x377d4d0">
+        <volumeref ref="AHCALAbsorber1LV0x377d330"/>
+        <position name="AHCALAbsorber1PV0x377d4d0_pos" unit="mm" x="0" y="0" z="19.88"/>
+      </physvol>
+      <physvol copynumber="1" name="AHCALFrontCover1PV0x377d920">
+        <volumeref ref="AHCALFrontCover1LV0x377d780"/>
+        <position name="AHCALFrontCover1PV0x377d920_pos" unit="mm" x="0" y="0" z="29.6625"/>
+      </physvol>
+      <physvol copynumber="1" name="AHCALScintillator1PV0x377dd70">
+        <volumeref ref="AHCALScintillator1LV0x377dbd0"/>
+        <position name="AHCALScintillator1PV0x377dd70_pos" unit="mm" x="0" y="0" z="31.195"/>
+      </physvol>
+      <physvol copynumber="1" name="AHCALBackCover1PV0x377e1f0">
+        <volumeref ref="AHCALBackCover1LV0x377e080"/>
+        <position name="AHCALBackCover1PV0x377e1f0_pos" unit="mm" x="0" y="0" z="32.7275"/>
+      </physvol>
+      <physvol copynumber="1" name="AHCALPCB1PV0x377e5b0">
+        <volumeref ref="AHCALPCB1LV0x377e440"/>
+        <position name="AHCALPCB1PV0x377e5b0_pos" unit="mm" x="0" y="0" z="34.01"/>
+      </physvol>
+      <physvol copynumber="2" name="AHCALAbsorber2PV0x377e9c0">
+        <volumeref ref="AHCALAbsorber2LV0x377e820"/>
+        <position name="AHCALAbsorber2PV0x377e9c0_pos" unit="mm" x="0" y="0" z="49.51"/>
+      </physvol>
+      <physvol copynumber="2" name="AHCALFrontCover2PV0x377ee40">
+        <volumeref ref="AHCALFrontCover2LV0x377eca0"/>
+        <position name="AHCALFrontCover2PV0x377ee40_pos" unit="mm" x="0" y="0" z="59.2925"/>
+      </physvol>
+      <physvol copynumber="2" name="AHCALScintillator2PV0x377f290">
+        <volumeref ref="AHCALScintillator2LV0x377f0f0"/>
+        <position name="AHCALScintillator2PV0x377f290_pos" unit="mm" x="0" y="0" z="60.825"/>
+      </physvol>
+      <physvol copynumber="2" name="AHCALBackCover2PV0x377f720">
+        <volumeref ref="AHCALBackCover2LV0x377f580"/>
+        <position name="AHCALBackCover2PV0x377f720_pos" unit="mm" x="0" y="0" z="62.3575"/>
+      </physvol>
+      <physvol copynumber="2" name="AHCALPCB2PV0x377fae0">
+        <volumeref ref="AHCALPCB2LV0x377f970"/>
+        <position name="AHCALPCB2PV0x377fae0_pos" unit="mm" x="0" y="0" z="63.64"/>
+      </physvol>
+      <physvol copynumber="3" name="AHCALAbsorber3PV0x377fef0">
+        <volumeref ref="AHCALAbsorber3LV0x377fd50"/>
+        <position name="AHCALAbsorber3PV0x377fef0_pos" unit="mm" x="0" y="0" z="79.14"/>
+      </physvol>
+      <physvol copynumber="3" name="AHCALFrontCover3PV0x3780370">
+        <volumeref ref="AHCALFrontCover3LV0x37801d0"/>
+        <position name="AHCALFrontCover3PV0x3780370_pos" unit="mm" x="0" y="0" z="88.9225"/>
+      </physvol>
+      <physvol copynumber="3" name="AHCALScintillator3PV0x37807c0">
+        <volumeref ref="AHCALScintillator3LV0x3780620"/>
+        <position name="AHCALScintillator3PV0x37807c0_pos" unit="mm" x="0" y="0" z="90.455"/>
+      </physvol>
+      <physvol copynumber="3" name="AHCALBackCover3PV0x3780c40">
+        <volumeref ref="AHCALBackCover3LV0x3780ad0"/>
+        <position name="AHCALBackCover3PV0x3780c40_pos" unit="mm" x="0" y="0" z="91.9875"/>
+      </physvol>
+      <physvol copynumber="3" name="AHCALPCB3PV0x3781000">
+        <volumeref ref="AHCALPCB3LV0x3780e90"/>
+        <position name="AHCALPCB3PV0x3781000_pos" unit="mm" x="0" y="0" z="93.27"/>
+      </physvol>
+      <physvol copynumber="4" name="AHCALAbsorber4PV0x3781410">
+        <volumeref ref="AHCALAbsorber4LV0x3781270"/>
+        <position name="AHCALAbsorber4PV0x3781410_pos" unit="mm" x="0" y="0" z="108.77"/>
+      </physvol>
+      <physvol copynumber="4" name="AHCALFrontCover4PV0x3781890">
+        <volumeref ref="AHCALFrontCover4LV0x37816f0"/>
+        <position name="AHCALFrontCover4PV0x3781890_pos" unit="mm" x="0" y="0" z="118.5525"/>
+      </physvol>
+      <physvol copynumber="4" name="AHCALScintillator4PV0x3781ce0">
+        <volumeref ref="AHCALScintillator4LV0x3781b40"/>
+        <position name="AHCALScintillator4PV0x3781ce0_pos" unit="mm" x="0" y="0" z="120.085"/>
+      </physvol>
+      <physvol copynumber="4" name="AHCALBackCover4PV0x3782160">
+        <volumeref ref="AHCALBackCover4LV0x3781ff0"/>
+        <position name="AHCALBackCover4PV0x3782160_pos" unit="mm" x="0" y="0" z="121.6175"/>
+      </physvol>
+      <physvol copynumber="4" name="AHCALPCB4PV0x37824f0">
+        <volumeref ref="AHCALPCB4LV0x3782380"/>
+        <position name="AHCALPCB4PV0x37824f0_pos" unit="mm" x="0" y="0" z="122.9"/>
+      </physvol>
+      <physvol copynumber="5" name="AHCALAbsorber5PV0x3782900">
+        <volumeref ref="AHCALAbsorber5LV0x3782760"/>
+        <position name="AHCALAbsorber5PV0x3782900_pos" unit="mm" x="0" y="0" z="138.4"/>
+      </physvol>
+      <physvol copynumber="5" name="AHCALFrontCover5PV0x3782d80">
+        <volumeref ref="AHCALFrontCover5LV0x3782be0"/>
+        <position name="AHCALFrontCover5PV0x3782d80_pos" unit="mm" x="0" y="0" z="148.1825"/>
+      </physvol>
+      <physvol copynumber="5" name="AHCALScintillator5PV0x37831d0">
+        <volumeref ref="AHCALScintillator5LV0x3783030"/>
+        <position name="AHCALScintillator5PV0x37831d0_pos" unit="mm" x="0" y="0" z="149.715"/>
+      </physvol>
+      <physvol copynumber="5" name="AHCALBackCover5PV0x3783650">
+        <volumeref ref="AHCALBackCover5LV0x37834e0"/>
+        <position name="AHCALBackCover5PV0x3783650_pos" unit="mm" x="0" y="0" z="151.2475"/>
+      </physvol>
+      <physvol copynumber="5" name="AHCALPCB5PV0x3783a10">
+        <volumeref ref="AHCALPCB5LV0x37838a0"/>
+        <position name="AHCALPCB5PV0x3783a10_pos" unit="mm" x="0" y="0" z="152.53"/>
+      </physvol>
+      <physvol copynumber="6" name="AHCALAbsorber6PV0x3783e20">
+        <volumeref ref="AHCALAbsorber6LV0x3783c80"/>
+        <position name="AHCALAbsorber6PV0x3783e20_pos" unit="mm" x="0" y="0" z="168.03"/>
+      </physvol>
+      <physvol copynumber="6" name="AHCALFrontCover6PV0x37842a0">
+        <volumeref ref="AHCALFrontCover6LV0x3784100"/>
+        <position name="AHCALFrontCover6PV0x37842a0_pos" unit="mm" x="0" y="0" z="177.8125"/>
+      </physvol>
+      <physvol copynumber="6" name="AHCALScintillator6PV0x37846f0">
+        <volumeref ref="AHCALScintillator6LV0x3784550"/>
+        <position name="AHCALScintillator6PV0x37846f0_pos" unit="mm" x="0" y="0" z="179.345"/>
+      </physvol>
+      <physvol copynumber="6" name="AHCALBackCover6PV0x3784b70">
+        <volumeref ref="AHCALBackCover6LV0x3784a00"/>
+        <position name="AHCALBackCover6PV0x3784b70_pos" unit="mm" x="0" y="0" z="180.8775"/>
+      </physvol>
+      <physvol copynumber="6" name="AHCALPCB6PV0x3784f30">
+        <volumeref ref="AHCALPCB6LV0x3784dc0"/>
+        <position name="AHCALPCB6PV0x3784f30_pos" unit="mm" x="0" y="0" z="182.16"/>
+      </physvol>
+      <physvol copynumber="7" name="AHCALAbsorber7PV0x3785340">
+        <volumeref ref="AHCALAbsorber7LV0x37851a0"/>
+        <position name="AHCALAbsorber7PV0x3785340_pos" unit="mm" x="0" y="0" z="197.66"/>
+      </physvol>
+      <physvol copynumber="7" name="AHCALFrontCover7PV0x37857c0">
+        <volumeref ref="AHCALFrontCover7LV0x3785620"/>
+        <position name="AHCALFrontCover7PV0x37857c0_pos" unit="mm" x="0" y="0" z="207.4425"/>
+      </physvol>
+      <physvol copynumber="7" name="AHCALScintillator7PV0x3785c10">
+        <volumeref ref="AHCALScintillator7LV0x3785a70"/>
+        <position name="AHCALScintillator7PV0x3785c10_pos" unit="mm" x="0" y="0" z="208.975"/>
+      </physvol>
+      <physvol copynumber="7" name="AHCALBackCover7PV0x3786090">
+        <volumeref ref="AHCALBackCover7LV0x3785f20"/>
+        <position name="AHCALBackCover7PV0x3786090_pos" unit="mm" x="0" y="0" z="210.5075"/>
+      </physvol>
+      <physvol copynumber="7" name="AHCALPCB7PV0x3786450">
+        <volumeref ref="AHCALPCB7LV0x37862e0"/>
+        <position name="AHCALPCB7PV0x3786450_pos" unit="mm" x="0" y="0" z="211.79"/>
+      </physvol>
+      <physvol copynumber="8" name="AHCALAbsorber8PV0x3786860">
+        <volumeref ref="AHCALAbsorber8LV0x37866c0"/>
+        <position name="AHCALAbsorber8PV0x3786860_pos" unit="mm" x="0" y="0" z="227.29"/>
+      </physvol>
+      <physvol copynumber="8" name="AHCALFrontCover8PV0x3786ce0">
+        <volumeref ref="AHCALFrontCover8LV0x3786b40"/>
+        <position name="AHCALFrontCover8PV0x3786ce0_pos" unit="mm" x="0" y="0" z="237.0725"/>
+      </physvol>
+      <physvol copynumber="8" name="AHCALScintillator8PV0x3787130">
+        <volumeref ref="AHCALScintillator8LV0x3786f90"/>
+        <position name="AHCALScintillator8PV0x3787130_pos" unit="mm" x="0" y="0" z="238.605"/>
+      </physvol>
+      <physvol copynumber="8" name="AHCALBackCover8PV0x37875b0">
+        <volumeref ref="AHCALBackCover8LV0x3787440"/>
+        <position name="AHCALBackCover8PV0x37875b0_pos" unit="mm" x="0" y="0" z="240.1375"/>
+      </physvol>
+      <physvol copynumber="8" name="AHCALPCB8PV0x3787970">
+        <volumeref ref="AHCALPCB8LV0x3787800"/>
+        <position name="AHCALPCB8PV0x3787970_pos" unit="mm" x="0" y="0" z="241.42"/>
+      </physvol>
+      <physvol copynumber="9" name="AHCALAbsorber9PV0x3787d80">
+        <volumeref ref="AHCALAbsorber9LV0x3787be0"/>
+        <position name="AHCALAbsorber9PV0x3787d80_pos" unit="mm" x="0" y="0" z="256.92"/>
+      </physvol>
+      <physvol copynumber="9" name="AHCALFrontCover9PV0x3788200">
+        <volumeref ref="AHCALFrontCover9LV0x3788060"/>
+        <position name="AHCALFrontCover9PV0x3788200_pos" unit="mm" x="0" y="0" z="266.7025"/>
+      </physvol>
+      <physvol copynumber="9" name="AHCALScintillator9PV0x3788650">
+        <volumeref ref="AHCALScintillator9LV0x37884b0"/>
+        <position name="AHCALScintillator9PV0x3788650_pos" unit="mm" x="0" y="0" z="268.235"/>
+      </physvol>
+      <physvol copynumber="9" name="AHCALBackCover9PV0x3788ad0">
+        <volumeref ref="AHCALBackCover9LV0x3788960"/>
+        <position name="AHCALBackCover9PV0x3788ad0_pos" unit="mm" x="0" y="0" z="269.7675"/>
+      </physvol>
+      <physvol copynumber="9" name="AHCALPCB9PV0x3788e90">
+        <volumeref ref="AHCALPCB9LV0x3788d20"/>
+        <position name="AHCALPCB9PV0x3788e90_pos" unit="mm" x="0" y="0" z="271.05"/>
+      </physvol>
+      <physvol copynumber="10" name="AHCALAbsorber10PV0x37892a0">
+        <volumeref ref="AHCALAbsorber10LV0x3789100"/>
+        <position name="AHCALAbsorber10PV0x37892a0_pos" unit="mm" x="0" y="0" z="286.55"/>
+      </physvol>
+      <physvol copynumber="10" name="AHCALFrontCover10PV0x3789720">
+        <volumeref ref="AHCALFrontCover10LV0x3789580"/>
+        <position name="AHCALFrontCover10PV0x3789720_pos" unit="mm" x="0" y="0" z="296.3325"/>
+      </physvol>
+      <physvol copynumber="10" name="AHCALScintillator10PV0x3789b90">
+        <volumeref ref="AHCALScintillator10LV0x3789a00"/>
+        <position name="AHCALScintillator10PV0x3789b90_pos" unit="mm" x="0" y="0" z="297.865"/>
+      </physvol>
+      <physvol copynumber="10" name="AHCALBackCover10PV0x378a040">
+        <volumeref ref="AHCALBackCover10LV0x3789ea0"/>
+        <position name="AHCALBackCover10PV0x378a040_pos" unit="mm" x="0" y="0" z="299.3975"/>
+      </physvol>
+      <physvol copynumber="10" name="AHCALPCB10PV0x378a400">
+        <volumeref ref="AHCALPCB10LV0x378a290"/>
+        <position name="AHCALPCB10PV0x378a400_pos" unit="mm" x="0" y="0" z="300.68"/>
+      </physvol>
+      <physvol copynumber="11" name="AHCALAbsorber11PV0x378a7e0">
+        <volumeref ref="AHCALAbsorber11LV0x378a640"/>
+        <position name="AHCALAbsorber11PV0x378a7e0_pos" unit="mm" x="0" y="0" z="316.18"/>
+      </physvol>
+      <physvol copynumber="11" name="AHCALFrontCover11PV0x378ac60">
+        <volumeref ref="AHCALFrontCover11LV0x378aac0"/>
+        <position name="AHCALFrontCover11PV0x378ac60_pos" unit="mm" x="0" y="0" z="325.9625"/>
+      </physvol>
+      <physvol copynumber="11" name="AHCALScintillator11PV0x378b0d0">
+        <volumeref ref="AHCALScintillator11LV0x378af40"/>
+        <position name="AHCALScintillator11PV0x378b0d0_pos" unit="mm" x="0" y="0" z="327.495"/>
+      </physvol>
+      <physvol copynumber="11" name="AHCALBackCover11PV0x378b580">
+        <volumeref ref="AHCALBackCover11LV0x378b3e0"/>
+        <position name="AHCALBackCover11PV0x378b580_pos" unit="mm" x="0" y="0" z="329.0275"/>
+      </physvol>
+      <physvol copynumber="11" name="AHCALPCB11PV0x378b940">
+        <volumeref ref="AHCALPCB11LV0x378b7d0"/>
+        <position name="AHCALPCB11PV0x378b940_pos" unit="mm" x="0" y="0" z="330.31"/>
+      </physvol>
+      <physvol copynumber="12" name="AHCALAbsorber12PV0x378bd20">
+        <volumeref ref="AHCALAbsorber12LV0x378bb80"/>
+        <position name="AHCALAbsorber12PV0x378bd20_pos" unit="mm" x="0" y="0" z="345.81"/>
+      </physvol>
+      <physvol copynumber="12" name="AHCALFrontCover12PV0x378c1a0">
+        <volumeref ref="AHCALFrontCover12LV0x378c000"/>
+        <position name="AHCALFrontCover12PV0x378c1a0_pos" unit="mm" x="0" y="0" z="355.5925"/>
+      </physvol>
+      <physvol copynumber="12" name="AHCALScintillator12PV0x378c610">
+        <volumeref ref="AHCALScintillator12LV0x378c480"/>
+        <position name="AHCALScintillator12PV0x378c610_pos" unit="mm" x="0" y="0" z="357.125"/>
+      </physvol>
+      <physvol copynumber="12" name="AHCALBackCover12PV0x378cac0">
+        <volumeref ref="AHCALBackCover12LV0x378c920"/>
+        <position name="AHCALBackCover12PV0x378cac0_pos" unit="mm" x="0" y="0" z="358.6575"/>
+      </physvol>
+      <physvol copynumber="12" name="AHCALPCB12PV0x378ce80">
+        <volumeref ref="AHCALPCB12LV0x378cd10"/>
+        <position name="AHCALPCB12PV0x378ce80_pos" unit="mm" x="0" y="0" z="359.94"/>
+      </physvol>
+      <physvol copynumber="13" name="AHCALAbsorber13PV0x378d260">
+        <volumeref ref="AHCALAbsorber13LV0x378d0c0"/>
+        <position name="AHCALAbsorber13PV0x378d260_pos" unit="mm" x="0" y="0" z="375.44"/>
+      </physvol>
+      <physvol copynumber="13" name="AHCALFrontCover13PV0x378daf0">
+        <volumeref ref="AHCALFrontCover13LV0x378d950"/>
+        <position name="AHCALFrontCover13PV0x378daf0_pos" unit="mm" x="0" y="0" z="385.2225"/>
+      </physvol>
+      <physvol copynumber="13" name="AHCALScintillator13PV0x378df60">
+        <volumeref ref="AHCALScintillator13LV0x378ddd0"/>
+        <position name="AHCALScintillator13PV0x378df60_pos" unit="mm" x="0" y="0" z="386.755"/>
+      </physvol>
+      <physvol copynumber="13" name="AHCALBackCover13PV0x378e410">
+        <volumeref ref="AHCALBackCover13LV0x378e270"/>
+        <position name="AHCALBackCover13PV0x378e410_pos" unit="mm" x="0" y="0" z="388.2875"/>
+      </physvol>
+      <physvol copynumber="13" name="AHCALPCB13PV0x378e7d0">
+        <volumeref ref="AHCALPCB13LV0x378e660"/>
+        <position name="AHCALPCB13PV0x378e7d0_pos" unit="mm" x="0" y="0" z="389.57"/>
+      </physvol>
+      <physvol copynumber="14" name="AHCALAbsorber14PV0x378ebb0">
+        <volumeref ref="AHCALAbsorber14LV0x378ea10"/>
+        <position name="AHCALAbsorber14PV0x378ebb0_pos" unit="mm" x="0" y="0" z="405.07"/>
+      </physvol>
+      <physvol copynumber="14" name="AHCALFrontCover14PV0x378f030">
+        <volumeref ref="AHCALFrontCover14LV0x378ee90"/>
+        <position name="AHCALFrontCover14PV0x378f030_pos" unit="mm" x="0" y="0" z="414.8525"/>
+      </physvol>
+      <physvol copynumber="14" name="AHCALScintillator14PV0x378f4a0">
+        <volumeref ref="AHCALScintillator14LV0x378f310"/>
+        <position name="AHCALScintillator14PV0x378f4a0_pos" unit="mm" x="0" y="0" z="416.385"/>
+      </physvol>
+      <physvol copynumber="14" name="AHCALBackCover14PV0x378f950">
+        <volumeref ref="AHCALBackCover14LV0x378f7b0"/>
+        <position name="AHCALBackCover14PV0x378f950_pos" unit="mm" x="0" y="0" z="417.9175"/>
+      </physvol>
+      <physvol copynumber="14" name="AHCALPCB14PV0x378fd10">
+        <volumeref ref="AHCALPCB14LV0x378fba0"/>
+        <position name="AHCALPCB14PV0x378fd10_pos" unit="mm" x="0" y="0" z="419.2"/>
+      </physvol>
+      <physvol copynumber="15" name="AHCALAbsorber15PV0x37900f0">
+        <volumeref ref="AHCALAbsorber15LV0x378ff50"/>
+        <position name="AHCALAbsorber15PV0x37900f0_pos" unit="mm" x="0" y="0" z="434.7"/>
+      </physvol>
+      <physvol copynumber="15" name="AHCALFrontCover15PV0x3790570">
+        <volumeref ref="AHCALFrontCover15LV0x37903d0"/>
+        <position name="AHCALFrontCover15PV0x3790570_pos" unit="mm" x="0" y="0" z="444.4825"/>
+      </physvol>
+      <physvol copynumber="15" name="AHCALScintillator15PV0x37909e0">
+        <volumeref ref="AHCALScintillator15LV0x3790850"/>
+        <position name="AHCALScintillator15PV0x37909e0_pos" unit="mm" x="0" y="0" z="446.015"/>
+      </physvol>
+      <physvol copynumber="15" name="AHCALBackCover15PV0x3790e90">
+        <volumeref ref="AHCALBackCover15LV0x3790cf0"/>
+        <position name="AHCALBackCover15PV0x3790e90_pos" unit="mm" x="0" y="0" z="447.5475"/>
+      </physvol>
+      <physvol copynumber="15" name="AHCALPCB15PV0x3791250">
+        <volumeref ref="AHCALPCB15LV0x37910e0"/>
+        <position name="AHCALPCB15PV0x3791250_pos" unit="mm" x="0" y="0" z="448.83"/>
+      </physvol>
+      <physvol copynumber="16" name="AHCALAbsorber16PV0x3791630">
+        <volumeref ref="AHCALAbsorber16LV0x3791490"/>
+        <position name="AHCALAbsorber16PV0x3791630_pos" unit="mm" x="0" y="0" z="464.33"/>
+      </physvol>
+      <physvol copynumber="16" name="AHCALFrontCover16PV0x3791ab0">
+        <volumeref ref="AHCALFrontCover16LV0x3791910"/>
+        <position name="AHCALFrontCover16PV0x3791ab0_pos" unit="mm" x="0" y="0" z="474.1125"/>
+      </physvol>
+      <physvol copynumber="16" name="AHCALScintillator16PV0x3791f20">
+        <volumeref ref="AHCALScintillator16LV0x3791d90"/>
+        <position name="AHCALScintillator16PV0x3791f20_pos" unit="mm" x="0" y="0" z="475.645"/>
+      </physvol>
+      <physvol copynumber="16" name="AHCALBackCover16PV0x37923d0">
+        <volumeref ref="AHCALBackCover16LV0x3792230"/>
+        <position name="AHCALBackCover16PV0x37923d0_pos" unit="mm" x="0" y="0" z="477.1775"/>
+      </physvol>
+      <physvol copynumber="16" name="AHCALPCB16PV0x3792790">
+        <volumeref ref="AHCALPCB16LV0x3792620"/>
+        <position name="AHCALPCB16PV0x3792790_pos" unit="mm" x="0" y="0" z="478.46"/>
+      </physvol>
+      <physvol copynumber="17" name="AHCALAbsorber17PV0x3792b70">
+        <volumeref ref="AHCALAbsorber17LV0x37929d0"/>
+        <position name="AHCALAbsorber17PV0x3792b70_pos" unit="mm" x="0" y="0" z="493.96"/>
+      </physvol>
+      <physvol copynumber="17" name="AHCALFrontCover17PV0x3792ff0">
+        <volumeref ref="AHCALFrontCover17LV0x3792e50"/>
+        <position name="AHCALFrontCover17PV0x3792ff0_pos" unit="mm" x="0" y="0" z="503.7425"/>
+      </physvol>
+      <physvol copynumber="17" name="AHCALScintillator17PV0x3793460">
+        <volumeref ref="AHCALScintillator17LV0x37932d0"/>
+        <position name="AHCALScintillator17PV0x3793460_pos" unit="mm" x="0" y="0" z="505.275"/>
+      </physvol>
+      <physvol copynumber="17" name="AHCALBackCover17PV0x3793910">
+        <volumeref ref="AHCALBackCover17LV0x3793770"/>
+        <position name="AHCALBackCover17PV0x3793910_pos" unit="mm" x="0" y="0" z="506.8075"/>
+      </physvol>
+      <physvol copynumber="17" name="AHCALPCB17PV0x3793cd0">
+        <volumeref ref="AHCALPCB17LV0x3793b60"/>
+        <position name="AHCALPCB17PV0x3793cd0_pos" unit="mm" x="0" y="0" z="508.09"/>
+      </physvol>
+      <physvol copynumber="18" name="AHCALAbsorber18PV0x37940b0">
+        <volumeref ref="AHCALAbsorber18LV0x3793f10"/>
+        <position name="AHCALAbsorber18PV0x37940b0_pos" unit="mm" x="0" y="0" z="523.59"/>
+      </physvol>
+      <physvol copynumber="18" name="AHCALFrontCover18PV0x3794530">
+        <volumeref ref="AHCALFrontCover18LV0x3794390"/>
+        <position name="AHCALFrontCover18PV0x3794530_pos" unit="mm" x="0" y="0" z="533.3725"/>
+      </physvol>
+      <physvol copynumber="18" name="AHCALScintillator18PV0x37949a0">
+        <volumeref ref="AHCALScintillator18LV0x3794810"/>
+        <position name="AHCALScintillator18PV0x37949a0_pos" unit="mm" x="0" y="0" z="534.905"/>
+      </physvol>
+      <physvol copynumber="18" name="AHCALBackCover18PV0x3794e50">
+        <volumeref ref="AHCALBackCover18LV0x3794cb0"/>
+        <position name="AHCALBackCover18PV0x3794e50_pos" unit="mm" x="0" y="0" z="536.4375"/>
+      </physvol>
+      <physvol copynumber="18" name="AHCALPCB18PV0x3795210">
+        <volumeref ref="AHCALPCB18LV0x37950a0"/>
+        <position name="AHCALPCB18PV0x3795210_pos" unit="mm" x="0" y="0" z="537.72"/>
+      </physvol>
+      <physvol copynumber="19" name="AHCALAbsorber19PV0x37955f0">
+        <volumeref ref="AHCALAbsorber19LV0x3795450"/>
+        <position name="AHCALAbsorber19PV0x37955f0_pos" unit="mm" x="0" y="0" z="553.22"/>
+      </physvol>
+      <physvol copynumber="19" name="AHCALFrontCover19PV0x3795a70">
+        <volumeref ref="AHCALFrontCover19LV0x37958d0"/>
+        <position name="AHCALFrontCover19PV0x3795a70_pos" unit="mm" x="0" y="0" z="563.0025"/>
+      </physvol>
+      <physvol copynumber="19" name="AHCALScintillator19PV0x3795ee0">
+        <volumeref ref="AHCALScintillator19LV0x3795d50"/>
+        <position name="AHCALScintillator19PV0x3795ee0_pos" unit="mm" x="0" y="0" z="564.535"/>
+      </physvol>
+      <physvol copynumber="19" name="AHCALBackCover19PV0x3796390">
+        <volumeref ref="AHCALBackCover19LV0x37961f0"/>
+        <position name="AHCALBackCover19PV0x3796390_pos" unit="mm" x="0" y="0" z="566.0675"/>
+      </physvol>
+      <physvol copynumber="19" name="AHCALPCB19PV0x37973f0">
+        <volumeref ref="AHCALPCB19LV0x3796c30"/>
+        <position name="AHCALPCB19PV0x37973f0_pos" unit="mm" x="0" y="0" z="567.35"/>
+      </physvol>
+      <physvol copynumber="20" name="AHCALAbsorber20PV0x3797e20">
+        <volumeref ref="AHCALAbsorber20LV0x3797c80"/>
+        <position name="AHCALAbsorber20PV0x3797e20_pos" unit="mm" x="0" y="0" z="582.85"/>
+      </physvol>
+      <physvol copynumber="20" name="AHCALFrontCover20PV0x37982a0">
+        <volumeref ref="AHCALFrontCover20LV0x3798100"/>
+        <position name="AHCALFrontCover20PV0x37982a0_pos" unit="mm" x="0" y="0" z="592.6325"/>
+      </physvol>
+      <physvol copynumber="20" name="AHCALScintillator20PV0x3798710">
+        <volumeref ref="AHCALScintillator20LV0x3798580"/>
+        <position name="AHCALScintillator20PV0x3798710_pos" unit="mm" x="0" y="0" z="594.165"/>
+      </physvol>
+      <physvol copynumber="20" name="AHCALBackCover20PV0x3798bc0">
+        <volumeref ref="AHCALBackCover20LV0x3798a20"/>
+        <position name="AHCALBackCover20PV0x3798bc0_pos" unit="mm" x="0" y="0" z="595.6975"/>
+      </physvol>
+      <physvol copynumber="20" name="AHCALPCB20PV0x3798f80">
+        <volumeref ref="AHCALPCB20LV0x3798e10"/>
+        <position name="AHCALPCB20PV0x3798f80_pos" unit="mm" x="0" y="0" z="596.98"/>
+      </physvol>
+      <physvol copynumber="21" name="AHCALAbsorber21PV0x3799360">
+        <volumeref ref="AHCALAbsorber21LV0x37991c0"/>
+        <position name="AHCALAbsorber21PV0x3799360_pos" unit="mm" x="0" y="0" z="612.48"/>
+      </physvol>
+      <physvol copynumber="21" name="AHCALFrontCover21PV0x37997e0">
+        <volumeref ref="AHCALFrontCover21LV0x3799640"/>
+        <position name="AHCALFrontCover21PV0x37997e0_pos" unit="mm" x="0" y="0" z="622.2625"/>
+      </physvol>
+      <physvol copynumber="21" name="AHCALScintillator21PV0x3799c50">
+        <volumeref ref="AHCALScintillator21LV0x3799ac0"/>
+        <position name="AHCALScintillator21PV0x3799c50_pos" unit="mm" x="0" y="0" z="623.795"/>
+      </physvol>
+      <physvol copynumber="21" name="AHCALBackCover21PV0x379a100">
+        <volumeref ref="AHCALBackCover21LV0x3799f60"/>
+        <position name="AHCALBackCover21PV0x379a100_pos" unit="mm" x="0" y="0" z="625.3275"/>
+      </physvol>
+      <physvol copynumber="21" name="AHCALPCB21PV0x379a4c0">
+        <volumeref ref="AHCALPCB21LV0x379a350"/>
+        <position name="AHCALPCB21PV0x379a4c0_pos" unit="mm" x="0" y="0" z="626.61"/>
+      </physvol>
+      <physvol copynumber="22" name="AHCALAbsorber22PV0x379a8a0">
+        <volumeref ref="AHCALAbsorber22LV0x379a700"/>
+        <position name="AHCALAbsorber22PV0x379a8a0_pos" unit="mm" x="0" y="0" z="642.11"/>
+      </physvol>
+      <physvol copynumber="22" name="AHCALFrontCover22PV0x379ad20">
+        <volumeref ref="AHCALFrontCover22LV0x379ab80"/>
+        <position name="AHCALFrontCover22PV0x379ad20_pos" unit="mm" x="0" y="0" z="651.8925"/>
+      </physvol>
+      <physvol copynumber="22" name="AHCALScintillator22PV0x379b190">
+        <volumeref ref="AHCALScintillator22LV0x379b000"/>
+        <position name="AHCALScintillator22PV0x379b190_pos" unit="mm" x="0" y="0" z="653.425"/>
+      </physvol>
+      <physvol copynumber="22" name="AHCALBackCover22PV0x379b640">
+        <volumeref ref="AHCALBackCover22LV0x379b4a0"/>
+        <position name="AHCALBackCover22PV0x379b640_pos" unit="mm" x="0" y="0" z="654.9575"/>
+      </physvol>
+      <physvol copynumber="22" name="AHCALPCB22PV0x379ba00">
+        <volumeref ref="AHCALPCB22LV0x379b890"/>
+        <position name="AHCALPCB22PV0x379ba00_pos" unit="mm" x="0" y="0" z="656.24"/>
+      </physvol>
+      <physvol copynumber="23" name="AHCALAbsorber23PV0x379bde0">
+        <volumeref ref="AHCALAbsorber23LV0x379bc40"/>
+        <position name="AHCALAbsorber23PV0x379bde0_pos" unit="mm" x="0" y="0" z="671.74"/>
+      </physvol>
+      <physvol copynumber="23" name="AHCALFrontCover23PV0x379c260">
+        <volumeref ref="AHCALFrontCover23LV0x379c0c0"/>
+        <position name="AHCALFrontCover23PV0x379c260_pos" unit="mm" x="0" y="0" z="681.5225"/>
+      </physvol>
+      <physvol copynumber="23" name="AHCALScintillator23PV0x379c6d0">
+        <volumeref ref="AHCALScintillator23LV0x379c540"/>
+        <position name="AHCALScintillator23PV0x379c6d0_pos" unit="mm" x="0" y="0" z="683.055000000001"/>
+      </physvol>
+      <physvol copynumber="23" name="AHCALBackCover23PV0x379cb80">
+        <volumeref ref="AHCALBackCover23LV0x379c9e0"/>
+        <position name="AHCALBackCover23PV0x379cb80_pos" unit="mm" x="0" y="0" z="684.587500000001"/>
+      </physvol>
+      <physvol copynumber="23" name="AHCALPCB23PV0x379cf40">
+        <volumeref ref="AHCALPCB23LV0x379cdd0"/>
+        <position name="AHCALPCB23PV0x379cf40_pos" unit="mm" x="0" y="0" z="685.870000000001"/>
+      </physvol>
+      <physvol copynumber="24" name="AHCALAbsorber24PV0x379d320">
+        <volumeref ref="AHCALAbsorber24LV0x379d180"/>
+        <position name="AHCALAbsorber24PV0x379d320_pos" unit="mm" x="0" y="0" z="701.370000000001"/>
+      </physvol>
+      <physvol copynumber="24" name="AHCALFrontCover24PV0x379d7a0">
+        <volumeref ref="AHCALFrontCover24LV0x379d600"/>
+        <position name="AHCALFrontCover24PV0x379d7a0_pos" unit="mm" x="0" y="0" z="711.152500000001"/>
+      </physvol>
+      <physvol copynumber="24" name="AHCALScintillator24PV0x379dc10">
+        <volumeref ref="AHCALScintillator24LV0x379da80"/>
+        <position name="AHCALScintillator24PV0x379dc10_pos" unit="mm" x="0" y="0" z="712.685000000001"/>
+      </physvol>
+      <physvol copynumber="24" name="AHCALBackCover24PV0x379e0c0">
+        <volumeref ref="AHCALBackCover24LV0x379df20"/>
+        <position name="AHCALBackCover24PV0x379e0c0_pos" unit="mm" x="0" y="0" z="714.217500000001"/>
+      </physvol>
+      <physvol copynumber="24" name="AHCALPCB24PV0x379e480">
+        <volumeref ref="AHCALPCB24LV0x379e310"/>
+        <position name="AHCALPCB24PV0x379e480_pos" unit="mm" x="0" y="0" z="715.500000000001"/>
+      </physvol>
+      <physvol copynumber="25" name="AHCALAbsorber25PV0x379e860">
+        <volumeref ref="AHCALAbsorber25LV0x379e6c0"/>
+        <position name="AHCALAbsorber25PV0x379e860_pos" unit="mm" x="0" y="0" z="731.000000000001"/>
+      </physvol>
+      <physvol copynumber="25" name="AHCALFrontCover25PV0x379ece0">
+        <volumeref ref="AHCALFrontCover25LV0x379eb40"/>
+        <position name="AHCALFrontCover25PV0x379ece0_pos" unit="mm" x="0" y="0" z="740.782500000001"/>
+      </physvol>
+      <physvol copynumber="25" name="AHCALScintillator25PV0x379f150">
+        <volumeref ref="AHCALScintillator25LV0x379efc0"/>
+        <position name="AHCALScintillator25PV0x379f150_pos" unit="mm" x="0" y="0" z="742.315000000001"/>
+      </physvol>
+      <physvol copynumber="25" name="AHCALBackCover25PV0x379f600">
+        <volumeref ref="AHCALBackCover25LV0x379f460"/>
+        <position name="AHCALBackCover25PV0x379f600_pos" unit="mm" x="0" y="0" z="743.847500000001"/>
+      </physvol>
+      <physvol copynumber="25" name="AHCALPCB25PV0x379f9c0">
+        <volumeref ref="AHCALPCB25LV0x379f850"/>
+        <position name="AHCALPCB25PV0x379f9c0_pos" unit="mm" x="0" y="0" z="745.130000000001"/>
+      </physvol>
+      <physvol copynumber="26" name="AHCALAbsorber26PV0x37a05b0">
+        <volumeref ref="AHCALAbsorber26LV0x37a0410"/>
+        <position name="AHCALAbsorber26PV0x37a05b0_pos" unit="mm" x="0" y="0" z="760.630000000001"/>
+      </physvol>
+      <physvol copynumber="26" name="AHCALFrontCover26PV0x37a0a30">
+        <volumeref ref="AHCALFrontCover26LV0x37a0890"/>
+        <position name="AHCALFrontCover26PV0x37a0a30_pos" unit="mm" x="0" y="0" z="770.412500000001"/>
+      </physvol>
+      <physvol copynumber="26" name="AHCALScintillator26PV0x37a0ea0">
+        <volumeref ref="AHCALScintillator26LV0x37a0d10"/>
+        <position name="AHCALScintillator26PV0x37a0ea0_pos" unit="mm" x="0" y="0" z="771.945000000001"/>
+      </physvol>
+      <physvol copynumber="26" name="AHCALBackCover26PV0x37a1350">
+        <volumeref ref="AHCALBackCover26LV0x37a11b0"/>
+        <position name="AHCALBackCover26PV0x37a1350_pos" unit="mm" x="0" y="0" z="773.477500000001"/>
+      </physvol>
+      <physvol copynumber="26" name="AHCALPCB26PV0x37a1710">
+        <volumeref ref="AHCALPCB26LV0x37a15a0"/>
+        <position name="AHCALPCB26PV0x37a1710_pos" unit="mm" x="0" y="0" z="774.760000000001"/>
+      </physvol>
+      <physvol copynumber="27" name="AHCALAbsorber27PV0x37a1af0">
+        <volumeref ref="AHCALAbsorber27LV0x37a1950"/>
+        <position name="AHCALAbsorber27PV0x37a1af0_pos" unit="mm" x="0" y="0" z="790.260000000001"/>
+      </physvol>
+      <physvol copynumber="27" name="AHCALFrontCover27PV0x37a1f70">
+        <volumeref ref="AHCALFrontCover27LV0x37a1dd0"/>
+        <position name="AHCALFrontCover27PV0x37a1f70_pos" unit="mm" x="0" y="0" z="800.042500000001"/>
+      </physvol>
+      <physvol copynumber="27" name="AHCALScintillator27PV0x37a23e0">
+        <volumeref ref="AHCALScintillator27LV0x37a2250"/>
+        <position name="AHCALScintillator27PV0x37a23e0_pos" unit="mm" x="0" y="0" z="801.575000000001"/>
+      </physvol>
+      <physvol copynumber="27" name="AHCALBackCover27PV0x37a2890">
+        <volumeref ref="AHCALBackCover27LV0x37a26f0"/>
+        <position name="AHCALBackCover27PV0x37a2890_pos" unit="mm" x="0" y="0" z="803.107500000001"/>
+      </physvol>
+      <physvol copynumber="27" name="AHCALPCB27PV0x37a2c50">
+        <volumeref ref="AHCALPCB27LV0x37a2ae0"/>
+        <position name="AHCALPCB27PV0x37a2c50_pos" unit="mm" x="0" y="0" z="804.390000000001"/>
+      </physvol>
+      <physvol copynumber="28" name="AHCALAbsorber28PV0x37a3030">
+        <volumeref ref="AHCALAbsorber28LV0x37a2e90"/>
+        <position name="AHCALAbsorber28PV0x37a3030_pos" unit="mm" x="0" y="0" z="819.890000000001"/>
+      </physvol>
+      <physvol copynumber="28" name="AHCALFrontCover28PV0x37a34b0">
+        <volumeref ref="AHCALFrontCover28LV0x37a3310"/>
+        <position name="AHCALFrontCover28PV0x37a34b0_pos" unit="mm" x="0" y="0" z="829.672500000001"/>
+      </physvol>
+      <physvol copynumber="28" name="AHCALScintillator28PV0x37a3920">
+        <volumeref ref="AHCALScintillator28LV0x37a3790"/>
+        <position name="AHCALScintillator28PV0x37a3920_pos" unit="mm" x="0" y="0" z="831.205000000001"/>
+      </physvol>
+      <physvol copynumber="28" name="AHCALBackCover28PV0x37a3dd0">
+        <volumeref ref="AHCALBackCover28LV0x37a3c30"/>
+        <position name="AHCALBackCover28PV0x37a3dd0_pos" unit="mm" x="0" y="0" z="832.737500000001"/>
+      </physvol>
+      <physvol copynumber="28" name="AHCALPCB28PV0x37a4190">
+        <volumeref ref="AHCALPCB28LV0x37a4020"/>
+        <position name="AHCALPCB28PV0x37a4190_pos" unit="mm" x="0" y="0" z="834.020000000001"/>
+      </physvol>
+      <physvol copynumber="29" name="AHCALAbsorber29PV0x37a4570">
+        <volumeref ref="AHCALAbsorber29LV0x37a43d0"/>
+        <position name="AHCALAbsorber29PV0x37a4570_pos" unit="mm" x="0" y="0" z="849.520000000001"/>
+      </physvol>
+      <physvol copynumber="29" name="AHCALFrontCover29PV0x37a49f0">
+        <volumeref ref="AHCALFrontCover29LV0x37a4850"/>
+        <position name="AHCALFrontCover29PV0x37a49f0_pos" unit="mm" x="0" y="0" z="859.302500000001"/>
+      </physvol>
+      <physvol copynumber="29" name="AHCALScintillator29PV0x37a4e60">
+        <volumeref ref="AHCALScintillator29LV0x37a4cd0"/>
+        <position name="AHCALScintillator29PV0x37a4e60_pos" unit="mm" x="0" y="0" z="860.835000000001"/>
+      </physvol>
+      <physvol copynumber="29" name="AHCALBackCover29PV0x37a5310">
+        <volumeref ref="AHCALBackCover29LV0x37a5170"/>
+        <position name="AHCALBackCover29PV0x37a5310_pos" unit="mm" x="0" y="0" z="862.367500000001"/>
+      </physvol>
+      <physvol copynumber="29" name="AHCALPCB29PV0x37a56d0">
+        <volumeref ref="AHCALPCB29LV0x37a5560"/>
+        <position name="AHCALPCB29PV0x37a56d0_pos" unit="mm" x="0" y="0" z="863.650000000001"/>
+      </physvol>
+      <physvol copynumber="30" name="AHCALAbsorber30PV0x37a5ab0">
+        <volumeref ref="AHCALAbsorber30LV0x37a5910"/>
+        <position name="AHCALAbsorber30PV0x37a5ab0_pos" unit="mm" x="0" y="0" z="879.150000000001"/>
+      </physvol>
+      <physvol copynumber="30" name="AHCALFrontCover30PV0x37a5f30">
+        <volumeref ref="AHCALFrontCover30LV0x37a5d90"/>
+        <position name="AHCALFrontCover30PV0x37a5f30_pos" unit="mm" x="0" y="0" z="888.932500000001"/>
+      </physvol>
+      <physvol copynumber="30" name="AHCALScintillator30PV0x37a63a0">
+        <volumeref ref="AHCALScintillator30LV0x37a6210"/>
+        <position name="AHCALScintillator30PV0x37a63a0_pos" unit="mm" x="0" y="0" z="890.465000000001"/>
+      </physvol>
+      <physvol copynumber="30" name="AHCALBackCover30PV0x37a6850">
+        <volumeref ref="AHCALBackCover30LV0x37a66b0"/>
+        <position name="AHCALBackCover30PV0x37a6850_pos" unit="mm" x="0" y="0" z="891.997500000001"/>
+      </physvol>
+      <physvol copynumber="30" name="AHCALPCB30PV0x37a6c10">
+        <volumeref ref="AHCALPCB30LV0x37a6aa0"/>
+        <position name="AHCALPCB30PV0x37a6c10_pos" unit="mm" x="0" y="0" z="893.280000000001"/>
+      </physvol>
+      <physvol copynumber="31" name="AHCALAbsorber31PV0x37a6ff0">
+        <volumeref ref="AHCALAbsorber31LV0x37a6e50"/>
+        <position name="AHCALAbsorber31PV0x37a6ff0_pos" unit="mm" x="0" y="0" z="908.780000000001"/>
+      </physvol>
+      <physvol copynumber="31" name="AHCALFrontCover31PV0x37a7470">
+        <volumeref ref="AHCALFrontCover31LV0x37a72d0"/>
+        <position name="AHCALFrontCover31PV0x37a7470_pos" unit="mm" x="0" y="0" z="918.562500000001"/>
+      </physvol>
+      <physvol copynumber="31" name="AHCALScintillator31PV0x37a78e0">
+        <volumeref ref="AHCALScintillator31LV0x37a7750"/>
+        <position name="AHCALScintillator31PV0x37a78e0_pos" unit="mm" x="0" y="0" z="920.095000000001"/>
+      </physvol>
+      <physvol copynumber="31" name="AHCALBackCover31PV0x37a7d90">
+        <volumeref ref="AHCALBackCover31LV0x37a7bf0"/>
+        <position name="AHCALBackCover31PV0x37a7d90_pos" unit="mm" x="0" y="0" z="921.627500000001"/>
+      </physvol>
+      <physvol copynumber="31" name="AHCALPCB31PV0x37a8150">
+        <volumeref ref="AHCALPCB31LV0x37a7fe0"/>
+        <position name="AHCALPCB31PV0x37a8150_pos" unit="mm" x="0" y="0" z="922.910000000001"/>
+      </physvol>
+      <physvol copynumber="32" name="AHCALAbsorber32PV0x37a8530">
+        <volumeref ref="AHCALAbsorber32LV0x37a8390"/>
+        <position name="AHCALAbsorber32PV0x37a8530_pos" unit="mm" x="0" y="0" z="938.410000000001"/>
+      </physvol>
+      <physvol copynumber="32" name="AHCALFrontCover32PV0x37a89b0">
+        <volumeref ref="AHCALFrontCover32LV0x37a8810"/>
+        <position name="AHCALFrontCover32PV0x37a89b0_pos" unit="mm" x="0" y="0" z="948.192500000001"/>
+      </physvol>
+      <physvol copynumber="32" name="AHCALScintillator32PV0x37a8e20">
+        <volumeref ref="AHCALScintillator32LV0x37a8c90"/>
+        <position name="AHCALScintillator32PV0x37a8e20_pos" unit="mm" x="0" y="0" z="949.725000000002"/>
+      </physvol>
+      <physvol copynumber="32" name="AHCALBackCover32PV0x37a92d0">
+        <volumeref ref="AHCALBackCover32LV0x37a9130"/>
+        <position name="AHCALBackCover32PV0x37a92d0_pos" unit="mm" x="0" y="0" z="951.257500000002"/>
+      </physvol>
+      <physvol copynumber="32" name="AHCALPCB32PV0x37a9690">
+        <volumeref ref="AHCALPCB32LV0x37a9520"/>
+        <position name="AHCALPCB32PV0x37a9690_pos" unit="mm" x="0" y="0" z="952.540000000002"/>
+      </physvol>
+      <physvol copynumber="33" name="AHCALAbsorber33PV0x37a9a70">
+        <volumeref ref="AHCALAbsorber33LV0x37a98d0"/>
+        <position name="AHCALAbsorber33PV0x37a9a70_pos" unit="mm" x="0" y="0" z="968.040000000002"/>
+      </physvol>
+      <physvol copynumber="33" name="AHCALFrontCover33PV0x37a9ef0">
+        <volumeref ref="AHCALFrontCover33LV0x37a9d50"/>
+        <position name="AHCALFrontCover33PV0x37a9ef0_pos" unit="mm" x="0" y="0" z="977.822500000002"/>
+      </physvol>
+      <physvol copynumber="33" name="AHCALScintillator33PV0x37aa360">
+        <volumeref ref="AHCALScintillator33LV0x37aa1d0"/>
+        <position name="AHCALScintillator33PV0x37aa360_pos" unit="mm" x="0" y="0" z="979.355000000002"/>
+      </physvol>
+      <physvol copynumber="33" name="AHCALBackCover33PV0x37aa810">
+        <volumeref ref="AHCALBackCover33LV0x37aa670"/>
+        <position name="AHCALBackCover33PV0x37aa810_pos" unit="mm" x="0" y="0" z="980.887500000002"/>
+      </physvol>
+      <physvol copynumber="33" name="AHCALPCB33PV0x37aabd0">
+        <volumeref ref="AHCALPCB33LV0x37aaa60"/>
+        <position name="AHCALPCB33PV0x37aabd0_pos" unit="mm" x="0" y="0" z="982.170000000002"/>
+      </physvol>
+      <physvol copynumber="34" name="AHCALAbsorber34PV0x37aafb0">
+        <volumeref ref="AHCALAbsorber34LV0x37aae10"/>
+        <position name="AHCALAbsorber34PV0x37aafb0_pos" unit="mm" x="0" y="0" z="997.670000000002"/>
+      </physvol>
+      <physvol copynumber="34" name="AHCALFrontCover34PV0x37ab430">
+        <volumeref ref="AHCALFrontCover34LV0x37ab290"/>
+        <position name="AHCALFrontCover34PV0x37ab430_pos" unit="mm" x="0" y="0" z="1007.4525"/>
+      </physvol>
+      <physvol copynumber="34" name="AHCALScintillator34PV0x37ab8a0">
+        <volumeref ref="AHCALScintillator34LV0x37ab710"/>
+        <position name="AHCALScintillator34PV0x37ab8a0_pos" unit="mm" x="0" y="0" z="1008.985"/>
+      </physvol>
+      <physvol copynumber="34" name="AHCALBackCover34PV0x37abd50">
+        <volumeref ref="AHCALBackCover34LV0x37abbb0"/>
+        <position name="AHCALBackCover34PV0x37abd50_pos" unit="mm" x="0" y="0" z="1010.5175"/>
+      </physvol>
+      <physvol copynumber="34" name="AHCALPCB34PV0x37ac110">
+        <volumeref ref="AHCALPCB34LV0x37abfa0"/>
+        <position name="AHCALPCB34PV0x37ac110_pos" unit="mm" x="0" y="0" z="1011.8"/>
+      </physvol>
+      <physvol copynumber="35" name="AHCALAbsorber35PV0x37ac4f0">
+        <volumeref ref="AHCALAbsorber35LV0x37ac350"/>
+        <position name="AHCALAbsorber35PV0x37ac4f0_pos" unit="mm" x="0" y="0" z="1027.3"/>
+      </physvol>
+      <physvol copynumber="35" name="AHCALFrontCover35PV0x37ac970">
+        <volumeref ref="AHCALFrontCover35LV0x37ac7d0"/>
+        <position name="AHCALFrontCover35PV0x37ac970_pos" unit="mm" x="0" y="0" z="1037.0825"/>
+      </physvol>
+      <physvol copynumber="35" name="AHCALScintillator35PV0x37acde0">
+        <volumeref ref="AHCALScintillator35LV0x37acc50"/>
+        <position name="AHCALScintillator35PV0x37acde0_pos" unit="mm" x="0" y="0" z="1038.615"/>
+      </physvol>
+      <physvol copynumber="35" name="AHCALBackCover35PV0x37ad290">
+        <volumeref ref="AHCALBackCover35LV0x37ad0f0"/>
+        <position name="AHCALBackCover35PV0x37ad290_pos" unit="mm" x="0" y="0" z="1040.1475"/>
+      </physvol>
+      <physvol copynumber="35" name="AHCALPCB35PV0x37ad650">
+        <volumeref ref="AHCALPCB35LV0x37ad4e0"/>
+        <position name="AHCALPCB35PV0x37ad650_pos" unit="mm" x="0" y="0" z="1041.43"/>
+      </physvol>
+      <physvol copynumber="36" name="AHCALAbsorber36PV0x37ada30">
+        <volumeref ref="AHCALAbsorber36LV0x37ad890"/>
+        <position name="AHCALAbsorber36PV0x37ada30_pos" unit="mm" x="0" y="0" z="1056.93"/>
+      </physvol>
+      <physvol copynumber="36" name="AHCALFrontCover36PV0x37adeb0">
+        <volumeref ref="AHCALFrontCover36LV0x37add10"/>
+        <position name="AHCALFrontCover36PV0x37adeb0_pos" unit="mm" x="0" y="0" z="1066.7125"/>
+      </physvol>
+      <physvol copynumber="36" name="AHCALScintillator36PV0x37ae320">
+        <volumeref ref="AHCALScintillator36LV0x37ae190"/>
+        <position name="AHCALScintillator36PV0x37ae320_pos" unit="mm" x="0" y="0" z="1068.245"/>
+      </physvol>
+      <physvol copynumber="36" name="AHCALBackCover36PV0x37ae7d0">
+        <volumeref ref="AHCALBackCover36LV0x37ae630"/>
+        <position name="AHCALBackCover36PV0x37ae7d0_pos" unit="mm" x="0" y="0" z="1069.7775"/>
+      </physvol>
+      <physvol copynumber="36" name="AHCALPCB36PV0x37aeb90">
+        <volumeref ref="AHCALPCB36LV0x37aea20"/>
+        <position name="AHCALPCB36PV0x37aeb90_pos" unit="mm" x="0" y="0" z="1071.06"/>
+      </physvol>
+      <physvol copynumber="37" name="AHCALAbsorber37PV0x37aef70">
+        <volumeref ref="AHCALAbsorber37LV0x37aedd0"/>
+        <position name="AHCALAbsorber37PV0x37aef70_pos" unit="mm" x="0" y="0" z="1086.56"/>
+      </physvol>
+      <physvol copynumber="37" name="AHCALFrontCover37PV0x37af3f0">
+        <volumeref ref="AHCALFrontCover37LV0x37af250"/>
+        <position name="AHCALFrontCover37PV0x37af3f0_pos" unit="mm" x="0" y="0" z="1096.3425"/>
+      </physvol>
+      <physvol copynumber="37" name="AHCALScintillator37PV0x37af860">
+        <volumeref ref="AHCALScintillator37LV0x37af6d0"/>
+        <position name="AHCALScintillator37PV0x37af860_pos" unit="mm" x="0" y="0" z="1097.875"/>
+      </physvol>
+      <physvol copynumber="37" name="AHCALBackCover37PV0x37afd10">
+        <volumeref ref="AHCALBackCover37LV0x37afb70"/>
+        <position name="AHCALBackCover37PV0x37afd10_pos" unit="mm" x="0" y="0" z="1099.4075"/>
+      </physvol>
+      <physvol copynumber="37" name="AHCALPCB37PV0x37b00d0">
+        <volumeref ref="AHCALPCB37LV0x37aff60"/>
+        <position name="AHCALPCB37PV0x37b00d0_pos" unit="mm" x="0" y="0" z="1100.69"/>
+      </physvol>
+      <physvol copynumber="38" name="AHCALAbsorber38PV0x37b04b0">
+        <volumeref ref="AHCALAbsorber38LV0x37b0310"/>
+        <position name="AHCALAbsorber38PV0x37b04b0_pos" unit="mm" x="0" y="0" z="1116.19"/>
+      </physvol>
+      <physvol copynumber="38" name="AHCALFrontCover38PV0x37b0930">
+        <volumeref ref="AHCALFrontCover38LV0x37b0790"/>
+        <position name="AHCALFrontCover38PV0x37b0930_pos" unit="mm" x="0" y="0" z="1125.9725"/>
+      </physvol>
+      <physvol copynumber="38" name="AHCALScintillator38PV0x37b0da0">
+        <volumeref ref="AHCALScintillator38LV0x37b0c10"/>
+        <position name="AHCALScintillator38PV0x37b0da0_pos" unit="mm" x="0" y="0" z="1127.505"/>
+      </physvol>
+      <physvol copynumber="38" name="AHCALBackCover38PV0x37b1250">
+        <volumeref ref="AHCALBackCover38LV0x37b10b0"/>
+        <position name="AHCALBackCover38PV0x37b1250_pos" unit="mm" x="0" y="0" z="1129.0375"/>
+      </physvol>
+      <physvol copynumber="38" name="AHCALPCB38PV0x37b1610">
+        <volumeref ref="AHCALPCB38LV0x37b14a0"/>
+        <position name="AHCALPCB38PV0x37b1610_pos" unit="mm" x="0" y="0" z="1130.32"/>
+      </physvol>
+      <physvol copynumber="39" name="AHCALAbsorber39PV0x37b19f0">
+        <volumeref ref="AHCALAbsorber39LV0x37b1850"/>
+        <position name="AHCALAbsorber39PV0x37b19f0_pos" unit="mm" x="0" y="0" z="1145.82"/>
+      </physvol>
+      <physvol copynumber="39" name="AHCALFrontCover39PV0x37b1e70">
+        <volumeref ref="AHCALFrontCover39LV0x37b1cd0"/>
+        <position name="AHCALFrontCover39PV0x37b1e70_pos" unit="mm" x="0" y="0" z="1155.6025"/>
+      </physvol>
+      <physvol copynumber="39" name="AHCALScintillator39PV0x37b22e0">
+        <volumeref ref="AHCALScintillator39LV0x37b2150"/>
+        <position name="AHCALScintillator39PV0x37b22e0_pos" unit="mm" x="0" y="0" z="1157.135"/>
+      </physvol>
+      <physvol copynumber="39" name="AHCALBackCover39PV0x37b2790">
+        <volumeref ref="AHCALBackCover39LV0x37b25f0"/>
+        <position name="AHCALBackCover39PV0x37b2790_pos" unit="mm" x="0" y="0" z="1158.6675"/>
+      </physvol>
+      <physvol copynumber="39" name="AHCALPCB39PV0x3796750">
+        <volumeref ref="AHCALPCB39LV0x37965e0"/>
+        <position name="AHCALPCB39PV0x3796750_pos" unit="mm" x="0" y="0" z="1159.95"/>
+      </physvol>
+    </volume>
+    <volume name="World_Logical0x3771d20">
+      <materialref ref="G4_AIR0x1a5d620"/>
+      <solidref ref="World_Solid0x3765af0"/>
+      <physvol name="Run4AssemblyPV0x377c0c0">
+        <volumeref ref="Run4AssemblyLV0x377be50"/>
+        <position name="Run4AssemblyPV0x377c0c0_pos" unit="mm" x="750.891" y="240" z="3823.18"/>
+        <rotation name="Run4AssemblyPV0x377c0c0_rot" unit="deg" x="0" y="-4.5" z="0"/>
+      </physvol>
+    </volume>
+  </structure>
+
+  <setup name="Default" version="1.0">
+    <world ref="World_Logical0x3771d20"/>
+  </setup>
+
+</gdml>

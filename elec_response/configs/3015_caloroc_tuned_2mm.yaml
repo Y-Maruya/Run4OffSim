@@ -1,0 +1,15 @@
+seed: 12345
+mip: {energy_mev: 0.30}
+sipm:
+  model: S14160-3015PS
+  gain_electrons_per_pixel: 360000
+  response_pe_per_mip: 34
+  saturation: {model: occupancy}
+asic:
+  model: CALOROC1BTuned
+  noise_fc: 5.2 
+  threshold_fc: 0
+  allow_extrapolation: false  # 530 pF within design range; below first 560 pF anchor.
+simulation:
+  fluctuations: true
+  curve: {min_mip: 0.01, max_mip: 4000, points: 200, samples_per_point: 3000, spacing: log}

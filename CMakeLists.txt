@@ -59,6 +59,11 @@ file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
 add_executable(SimCalModule SimCalModule.cc ${sources} ${headers})
 target_link_libraries(SimCalModule ${Geant4_LIBRARIES} ${ROOT_LIBRARIES} ${PYTHIA8_LIBRARY})
 
+find_package(yaml-cpp REQUIRED)
+add_executable(DigitizeSim digitization/DigitizeSim.cc)
+target_compile_features(DigitizeSim PRIVATE cxx_std_17)
+target_link_libraries(DigitizeSim PRIVATE ROOT::Core ROOT::RIO ROOT::Tree ROOT::MathCore yaml-cpp)
+
 #----------------------------------------------------------------------------
 # Copy all scripts to the build directory. This is so that we can
 # run the executable directly because itrelies on these scripts being
@@ -88,7 +93,7 @@ add_custom_target(CalorimeterModule DEPENDS SimCalModule_300mmFe)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 set(CMAKE_INSTALL_PREFIX ${PROJECT_SOURCE_DIR}/)
-install(TARGETS SimCalModule DESTINATION bin)
+install(TARGETS SimCalModule DigitizeSim DESTINATION bin)
 
 # The simulation remains independent of GenFit. The optional reconstruction
 # builds GenFit into the build directory unless GENFIT_ROOT is supplied.

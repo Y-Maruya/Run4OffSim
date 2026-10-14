@@ -1,0 +1,17 @@
+seed: 12345
+mip: {energy_mev: 0.4505}
+sipm:
+  model: custom
+  pixels: 7284
+  capacitance_pf: 100
+  gain_electrons_per_pixel: 300000
+  response_pe_per_mip: 20
+  saturation: {model: occupancy}
+asic:
+  model: custom
+  max_charge_pc: 200
+  noise_fc: 20
+  threshold_fc: 100
+simulation:
+  fluctuations: true
+  curve: {min_mip: 0.01, max_mip: 2000, points: 200, samples_per_point: 3000, spacing: log}
